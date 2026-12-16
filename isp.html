@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tourney:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tourney:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Tourney:wght@400;700;900&display=swap');
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .tourney-outline {
+        font-family: 'Tourney', sans-serif !important;
+        font-weight: 300 !important;
+        color: #FFD000 !important;
+        -webkit-text-stroke: 0 !important;
+        text-shadow: none !important;
+    }
+
+    /* .creator-carousel {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        cursor: grab;
+        padding: 12px 0;
+        user-select: none;
+        box-sizing: border-box;
+    } */
+
+    /* .creator-carousel::-webkit-scrollbar {
+        display: none;
+    } */
+
+    /* .creator-track {
+        display: flex;
+        width: max-content;
+    } */
+
+    /* .creator-group {
+        display: flex;
+        flex: 0 0 100%;
+        width: 100%;
+        gap: 16px;
+        box-sizing: border-box;
+    } */
+
+    .creator-card {
+        flex: 0 0 calc((100vw - 48px) / 5);
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+        .creator-card {
+            flex-basis: calc((100vw - 40px) / 3);
+        }
+    }
+
+    @media (max-width: 790px) {
+        .creator-card {
+            flex-basis: calc((100vw - 40px) / 2);
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+        .creator-group {
+            gap: 12px;
+        }
+
+        .creator-card {
+            flex-basis: 50vw;
+        }
+    }
+</style>
+
+<style>
+    details[open] .faq-plus {
+        display: none;
+    }
+
+    details:not([open]) .faq-minus {
+        display: none;
+    }
+</style>
+
+
+
+
+<style>
+    /* LEFT PRICING CARD */
+    .left-panel {
+        background: linear-gradient(135deg, #111827, #080b14);
+        border: 1px solid #263656;
+        border-radius: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* RIGHT FORM CARD */
+    .right-panel {
+        background: linear-gradient(135deg, #151c2c, #090c15);
+        border: 1.5px solid #527cff;
+        border-radius: 25px;
+        position: relative;
+    }
+
+    /* INPUT FIELDS */
+    .field {
+        width: 100%;
+        height: 44px;
+        padding: 0 15px;
+        border: 1px solid #273149;
+        border-radius: 13px;
+        background: #090c14;
+        color: white;
+        font-size: 12px;
+        outline: none;
+    }
+
+    .field::placeholder {
+        color: #65718c;
+    }
+
+    .field:focus {
+        border: 1.5px solid #396bff;
+    }
+
+    /* GAME ENGINE OPTIONS */
+    .engine-option {
+        min-width: 0;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 10px;
+        border: 1px solid #273149;
+        border-radius: 13px;
+        background: #090c14;
+        color: #d5dced;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .engine-option.active {
+        border: 2px solid #396bff;
+        background: #111b35;
+    }
+
+    .engine-option input {
+        display: none;
+    }
+
+    .engine-icon {
+        font-size: 21px;
+        color: #69758e;
+        line-height: 1;
+    }
+
+    .engine-option.active .engine-icon {
+        color: #ffd000;
+    }
+
+    /* PRICING TABS */
+    .plan-tab {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        border-radius: 10px;
+        color: #929bb0;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        padding: 8px 4px;
+    }
+
+    .plan-tab.active {
+        background: linear-gradient(100deg, #fff3a4, #ffd900 50%, #b98700);
+        color: #080808;
+    }
+
+    /* CHECKBOXES */
+    .custom-check {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        accent-color: #ffd000;
+    }
+
+    /* GOLD SUBMIT BUTTON */
+    .gold-button {
+        min-height: 58px;
+        background: linear-gradient(100deg, #fff4ae, #ffd800 35%, #d9a900);
+        clip-path: polygon(0 0, 97.5% 0, 100% 18%, 100% 100%, 2% 100%, 0 80%);
+        color: #050505;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    /* CONFIRMATION CARD */
+    .confirmation-card {
+        background: #080b14;
+        border: 1px solid #263656;
+        box-shadow: 0 7px 0 -1px #080b14, 0 9px 0 0 #2449b7;
+    }
+
+    .confirmation-cards {
+        background: #080b14;
+        border: 1px solid #263656;
+        /* box-shadow: 0 7px 0 -1px #080b14, 0 9px 0 0 #2449b7; */
+    }
+
+    /* CROSSED-OUT PRICE */
+    .strike-price {
+        position: relative;
+        display: inline-block;
+    }
+
+    .strike-price::after {
+        content: "";
+        position: absolute;
+        left: -3px;
+        top: 50%;
+        width: calc(100% + 6px);
+        height: 2px;
+        background: #ffd000;
+        transform: rotate(-14deg);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1023px) {
+        .registration-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .left-panel {
+            min-height: 380px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .engine-option {
+            min-height: 52px;
+            padding: 8px;
+            gap: 6px;
+        }
+
+        .engine-option span {
+            font-size: 11px;
+        }
+
+        .plan-tab {
+            font-size: 9px;
+            padding: 7px 2px;
+        }
+    }
+
+    .demo-shape {
+        padding: 2px;
+        background: linear-gradient(120deg, #739CFF, #375ED1, #1B306E);
+        border-radius: 22px;
+        clip-path: polygon(0 0,
+                96% 0,
+                100% 24%,
+                100% 100%,
+                0 100%);
+    }
+
+    .demo-shape-inner {
+        background: linear-gradient(110deg, #161C2E, #182033, #06080D);
+        border-radius: 20px;
+        padding: 24px 30px;
+        clip-path: polygon(0 0,
+                96% 0,
+                100% 24%,
+                100% 100%,
+                0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .demo-cta {
+        background: linear-gradient(to right, #FFE659, #C89200);
+        border-radius: 8px;
+        padding: 13px 28px;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        color: #000;
+    }
+
+    @media (max-width: 640px) {
+        .demo-shape-inner {
+            padding: 18px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .demo-cta {
+            text-align: center;
+            padding: 11px;
+        }
+    }
+</style>
+
+<style>
+    .carousel-wrapper {
+        width: 100%;
+        max-width: 1100px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    .creator-carousel {
+        width: 100%;
+        height: 380px;
+        position: relative;
+        overflow: hidden;
+        perspective: 1000px;
+        touch-action: pan-y;
+        user-select: none;
+    }
+
+    .creator-track {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .creator-card {
+        position: absolute;
+        width: 280px;
+        height: 320px;
+        top: 50%;
+        left: 50%;
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    .creator-card.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 3;
+        transform: translate(-50%, -50%) translateZ(80px);
+        cursor: default;
+    }
+
+    .creator-card.prev {
+        opacity: 0.7;
+        visibility: visible;
+        z-index: 2;
+        transform: translate(calc(-50% - 250px), -50%) rotateY(35deg) scale(0.78);
+    }
+
+    .creator-card.next {
+        opacity: 0.7;
+        visibility: visible;
+        z-index: 2;
+        transform: translate(calc(-50% + 250px), -50%) rotateY(-35deg) scale(0.78);
+    }
+
+    .carousel-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .carousel-controls button {
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        background: #202b42;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .carousel-controls button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+    .carousel-counter {
+        font-size: 14px;
+        color: #aab8d7;
+        min-width: 55px;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        .creator-carousel {
+            height: 330px;
+        }
+
+        .creator-card {
+            width: 200px;
+            height: 270px;
+        }
+
+        .creator-card.prev {
+            transform: translate(calc(-50% - 145px), -50%) rotateY(30deg) scale(0.7);
+        }
+
+        .creator-card.next {
+            transform: translate(calc(-50% + 145px), -50%) rotateY(-30deg) scale(0.7);
+        }
+    }
+</style>
+
+<body class="bg-[#07090F]">
+    <div class="flex flex-col w-full max-w-[1800px] mx-auto px-6 md:px-10 xl:px-20 flex gap-10 py-4">
+        <section class="w-full flex flex-col gap-4">
+            <div class="flex items-center gap-2 md:gap-8">
+                <button class="bg-[#FFD000] rounded-md py-1 px-8 text-[8px] md:text-sm">INDIE SPOTLIGHT BY
+                    CENTARIUS</button>
+                <button class="text-white text-[8px] md:text-sm flex items-center gap-2">
+                    <div class="bg-[#3E6BFF] h-2 w-2 rounded-full"></div> ROUND 1 ENTRIES OPEN
+                </button>
+            </div>
+
+
+            <div class="w-full flex flex-col gap-4 lg:gap-4 lg:flex-row items-center">
+                <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                    <div>
+                        <h1 class="text-white text-2xl md:text-5xl font-bold">GET YOUR GAME PLAYED</h1>
+                        <h1 class="tourney-outline text-2xl md:text-5xl">
+                            ONE LINK, ANY BROWSER
+                        </h1>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold text-xs">We bring your demo to the browser. Players and top
+                            creators play it,</p>
+                        <p class="text-white font-bold text-xs">Tell you what they think and vote. You get feedback,
+                            detailed per-play analytics <br> and access to mentors.
+                            <span class="text-[#F9CB00]">The community’s favourite wins a paid marketing campaign, on
+                                us.</span>
+                        </p>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="#pricing"
+                            class="bg-gradient-to-r from-[#FFF5A8] to-[#BA8600] p-2 md:p-3 rounded-md text-[10px] md:text-xs font-black">Claim
+                            a Founding spot ($20)</a>
+                        <!-- <div class="text-white text-[10px] md:text-xs font-black p-2 md:p-3 rounded-md border-[1px] border-[#3860E5] cursor-pointer">See how it works</div> -->
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <p class="text-xs text-white">First 5 studios to sign up pay half the price.<span
+                                class="text-[#FFD000]"></span></p>
+                        <section class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full min-w-0">
+
+                            <!-- CREATORS PARTNER -->
+                            <div class="w-full min-w-0">
+                                <h1 class="text-[#F9CB00] uppercase font-bold text-[10px] ">Creators Partner</h1>
+                                <p class="text-[8px] text-white mb-2">meet with our best</p>
+
+                                <div class="grid grid-cols-2 gap-2 w-full min-w-0">
+
+                                    <!-- CREATOR 1 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
+                                        <div class="bg-[#121622] rounded-lg p-2 flex flex-col min-h-[115px] relative">
+
+                                            <div class="flex gap-1 absolute top-2 right-2">
+                                                <span
+                                                    class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
+                                                <span
+                                                    class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
+                                            </div>
+
+                                            <div class="mt-auto flex flex-col gap-1 min-w-0">
+                                                <h2 class="text-white text-[8px] truncate">[CREATOR 04]</h2>
+
+                                                <p class="text-white text-[6px] leading-relaxed">
+                                                    Action & Roguelike Indie
+                                                    Deep-dive gameplay streams
+                                                </p>
+
+                                                <div class="bg-[#1C243D] w-full h-px"></div>
+
+                                                <div class="grid grid-cols-2 gap-1">
+                                                    <div class="min-w-0">
+                                                        <p class="text-[5px] text-white">Avg. viewers</p>
+                                                        <p class="text-[9px] text-[#FFD000]">[-]</p>
+                                                    </div>
+
+                                                    <div class="min-w-0 border-l border-[#1C243D] pl-2">
+                                                        <p class="text-[5px] text-white">Followers</p>
+                                                        <p class="text-[9px] text-white">[-]</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- CREATOR 2 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
+                                        <div class="bg-[#121622] rounded-lg p-2 flex flex-col min-h-[115px] relative">
+
+                                            <div class="flex gap-1 absolute top-2 right-2">
+                                                <span
+                                                    class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
+                                                <span
+                                                    class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
+                                            </div>
+
+                                            <div class="mt-auto flex flex-col gap-1 min-w-0">
+                                                <h2 class="text-white text-[8px] truncate">[CREATOR 05]</h2>
+
+                                                <p class="text-white text-[6px] leading-relaxed">
+                                                    Action & Roguelike Indie
+                                                    Deep-dive gameplay streams
+                                                </p>
+
+                                                <div class="bg-[#1C243D] w-full h-px"></div>
+
+                                                <div class="grid grid-cols-2 gap-1">
+                                                    <div class="min-w-0">
+                                                        <p class="text-[5px] text-white">Avg. viewers</p>
+                                                        <p class="text-[9px] text-[#FFD000]">[-]</p>
+                                                    </div>
+
+                                                    <div class="min-w-0 border-l border-[#1C243D] pl-2">
+                                                        <p class="text-[5px] text-white">Followers</p>
+                                                        <p class="text-[9px] text-white">[-]</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <!-- PARTNER LOGOS -->
+                            <div class="w-full min-w-0">
+                                <h1 class="text-[#F9CB00] uppercase font-bold text-[10px]">Partner LOGOS</h1>
+                                <p class="text-[8px] text-white mb-2">meet with our best</p>
+                                <div class="grid grid-cols-5 gap-1 w-full min-w-0">
+
+                                    <!-- LOGO 1 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] to-[#151926] rounded-md p-[1px]">
+                                        <div
+                                            class="bg-[#121622] rounded-md h-[35px] flex items-center justify-center p-1">
+                                            <img src="https://centariusfiles.b-cdn.net/suheb/pngwing.com.png"
+                                                alt="Partner 1" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                    </div>
+
+                                    <!-- LOGO 2 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] to-[#151926] rounded-md p-[1px]">
+                                        <div
+                                            class="bg-[#121622] rounded-md h-[35px] flex items-center justify-center p-1">
+                                            <img src="https://centariusfiles.b-cdn.net/suheb/pngwing.com.png"
+                                                alt="Partner 2" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                    </div>
+
+                                    <!-- LOGO 3 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] to-[#151926] rounded-md p-[1px]">
+                                        <div
+                                            class="bg-[#121622] rounded-md h-[35px] flex items-center justify-center p-1">
+                                            <img src="https://centariusfiles.b-cdn.net/suheb/pngwing.com.png"
+                                                alt="Partner 3" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                    </div>
+
+                                    <!-- LOGO 4 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] to-[#151926] rounded-md p-[1px]">
+                                        <div
+                                            class="bg-[#121622] rounded-md h-[35px] flex items-center justify-center p-1">
+                                            <img src="https://centariusfiles.b-cdn.net/suheb/pngwing.com.png"
+                                                alt="Partner 4" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                    </div>
+
+                                    <!-- LOGO 5 -->
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] to-[#151926] rounded-md p-[1px]">
+                                        <div
+                                            class="bg-[#121622] rounded-md h-[35px] flex items-center justify-center p-1">
+                                            <img src="https://centariusfiles.b-cdn.net/suheb/pngwing.com.png"
+                                                alt="Partner 5" class="max-w-full max-h-full object-contain">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </section>
+
+                        <!-- <div class="flex items-center gap-2">
+                            <div class="bg-[#3E6BFF] w-20 h-4 rounded-sm"></div>
+                            <div class="bg-[#3E6BFF] w-20 h-4 rounded-sm"></div>
+                            <div class="bg-[#182036] w-20 h-4 rounded-sm"></div>
+                            <div class="bg-[#182036] w-20 h-4 rounded-sm"></div>
+                            <div class="bg-[#182036] w-20 h-4 rounded-sm"></div>
+                            <p class="text-xs text-[#FFD000] ">3 LEFT</p>
+                        </div> -->
+                    </div>
+                    <!-- <ONE CLICK FROM EVERY PLAYER. -->
+                </div>
+
+                <div class="w-full lg:w-1/2 flex flex-col items-center justify-center">
+
+                    <div class="relative w-full aspect-video overflow-hidden">
+
+                        <!-- YouTube Video -->
+                        <iframe class="absolute inset-0 w-full h-full z-10"
+                            src="https://www.youtube.com/embed/WVe40_Cb5Tw" title="Video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                        <!-- Frame -->
+                        <svg class="absolute inset-0 w-full h-full z-20 pointer-events-none" viewBox="0 0 984 555"
+                            preserveAspectRatio="none" fill="none">
+
+                            <path d="M1 1 H944 L981 39 V553 H1 Z" stroke="#3159c7" stroke-width="2" />
+
+                            <rect x="32" y="32" width="918" height="489" rx="10" stroke="#1d2b4d" stroke-width="1.5"
+                                stroke-dasharray="10 9" />
+                        </svg>
+
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="mt-5 text-center">
+                        <p class="text-white text-sm font-extrabold">
+                            Ready to submit your build?
+                            <a href="#apply" class="text-[#F9CB00]">
+                                Apply now →
+                            </a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="section w-full flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    WHY SPOTLIGHT & WHAT YOU GET
+                </p>
+
+                <h2 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                    ONE ENTRY.
+                    <span class="text-transparent tourney-outline">
+                        EVERYTHING YOUR DEMO NEEDS.
+                    </span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4">
+                                <path d="M7 3V21L21 12L7 3Z" fill="#FFD000" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            PLAYABLE IN ONE CLICK
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        We make your demo instantly playable in the browser, with no downloads. One link reaches far
+                        more players than a download ever could.
+                    </p>
+                </div>
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2.5">
+                                <path d="M5 12L10 17L20 6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            FEEDBACK FROM REAL PLAYERS
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        The Centarius community plays your game in a click and tells you what works, while you can still
+                        change it.
+                    </p>
+                </div>
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2">
+                                <circle cx="12" cy="12" r="7" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            CREATORS ON YOUR GAME
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        A named creator plays it for 10+ minutes on stream or video.
+                    </p>
+                </div>
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4">
+                                <path d="M4 19V14H8V19H4Z M10 19V9H14V19H10Z" fill="#3860E5" />
+                                <path d="M16 19V4H20V19H16Z" fill="#FFD000" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            PER-PLAY ANALYTICS
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        See who played, for how long and where they came from, with their feedback built in. Detail you
+                        rarely get anywhere else.
+                    </p>
+                </div>
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2.5">
+                                <path d="M7 17L17 7M8 7H17V16" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            MENTORS IN YOUR CORNER
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        Industry mentors review your game and connect you with potential publishers.
+                        <span class="text-[#3860E5]">Plus pass.</span>
+                    </p>
+                </div>
+                <div
+                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
+                            <div class="w-4 h-1 rounded-full bg-[#FFD000]"></div>
+                        </div>
+                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                            A PAID CAMPAIGN FOR THE WINNER
+                        </h3>
+                    </div>
+                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                        Players vote. The top-voted
+                        <span class="text-[#FFD000]">[game / X games]</span>
+                        get a paid marketing campaign from Centarius.
+                    </p>
+                </div>
+
+            </div>
+            <div
+                class="w-full min-h-[72px] mt-1 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-[#FFD000] text-xs md:text-sm font-bold">
+                        Played, or your next round is on us.
+                    </h3>
+
+                    <p class="text-white text-[10px] md:text-[11px] font-medium italic">
+                        Every game is covered by a named creator for at least 10 minutes, or your next round is free.
+                    </p>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 shrink-0">
+                    <div class="w-2 h-2 rounded-full bg-[#1C2945]"></div>
+                    <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
+                    <div class="w-5 h-5 rounded-full bg-[#3860FF]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
+                    <div class="w-5 h-5 rounded-full bg-[#FFD000]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3860FF]"></div>
+                    <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+
+
+
+        <section class="section w-full flex flex-col gap-5">
+
+            <div class="flex flex-col gap-2">
+                <p class="text-white text-[10px] font-bold tracking-wide">
+                    HOW IT WORKS
+                </p>
+
+                <h2 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                    FROM DEMO TO DATA
+                    <span class="text-transparent tourney-outline">
+                        IN THREE WEEKS.
+                    </span>
+                </h2>
+            </div>
+
+
+            <div class="w-full bg-gradient-to-r from-[#263352] via-[#161E33] to-[#222E4A] p-[1px] rounded-md">
+                <div
+                    class="w-full flex items-center gap-2 p-3 sm:p-4 bg-gradient-to-r from-[#080C16] via-[#111A2F] to-[#080C16] rounded-md">
+
+                    <div class="flex-1 min-w-0 flex items-center gap-1">
+                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#FFD000]">
+                        </div>
+                        <div class="bg-[#1E293B] h-[1px] flex-1"></div>
+                    </div>
+
+                    <div class="flex-1 min-w-0 flex items-center gap-1">
+                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
+                        </div>
+                        <div class="bg-[#1E293B] h-[1px] flex-1"></div>
+                    </div>
+
+                    <div class="flex-1 min-w-0 flex items-center gap-1">
+                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
+                        </div>
+                        <div class="bg-[#1E293B] h-[1px] flex-1"></div>
+                    </div>
+
+                    <div class="flex-1 min-w-0 flex items-center gap-1">
+                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#FFD000] rounded-full border border-[#FFD000]">
+                        </div>
+                        <div class="bg-[#1E293B] h-[1px] flex-1"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="w-full flex flex-col md:flex-row items-start gap-4">
+                <div
+                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
+                    <div
+                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
+                        <h1 class="text-white text-sm font-bold">APPLY.</h1>
+                        <p class="text-white text-xs">Two minutes, start to finish.</p>
+                    </div>
+                </div>
+                <div
+                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
+                    <div
+                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
+                        <h1 class="text-white text-sm font-bold">WE PORT IT.</h1>
+                        <p class="text-white text-xs">Send your Unity, Godot or GameMaker demo. We get it running in the
+                            browser.</p>
+                        <p class="text-[#FFD000] text-xs">[TURNAROUND: X DAYS]</p>
+                    </div>
+                </div>
+                <div
+                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
+                    <div
+                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
+                        <h1 class="text-white text-sm font-bold">PLAYERS PLAY.</h1>
+                        <p class="text-white text-xs">Three weeks of creator streams and community play. Feedback and
+                            analytics arrive as it happens.</p>
+                    </div>
+                </div>
+                <div
+                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
+                    <div
+                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
+                        <h1 class="text-white text-sm font-bold">THE COMMUNITY VOTES.</h1>
+                        <p class="text-white text-xs">You get your full report. The top-voted <span
+                                class="text-[#FFD000]">[GAME / X GAMES]</span>win a paid campaign. </p>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="w-full flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] ">
+                <div
+                    class="w-full bg-gradient-to-r from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-1 md:p-4">
+                    <div
+                        class="w-full border-dashed border-2 border-[#1E2B4A] flex flex-col md:flex-row items-center gap-4 rounded-md p-2 md:p-6">
+
+                        <div class="w-full md:w-1/2">
+                            <img class="w-full h-auto block rounded-md"
+                                src="https://centariusfiles.b-cdn.net/fendershot/f4.jpg" alt="">
+                        </div>
+
+                        <div class="hidden md:block w-px self-stretch bg-[#383838] shrink-0"></div>
+
+                        <div class="w-full md:w-1/2">
+                            <img class="w-full h-auto block rounded-md"
+                                src="https://centariusfiles.b-cdn.net/suheb/mih.jpg" alt="">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="section w-full  flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    THE LINE-UP
+                </p>
+
+                <h2 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                    CREATORS WHO WILL
+                    <span class="text-transparent tourney-outline">
+                        PLAY YOUR GAME
+                    </span>
+                </h2>
+                <p class="text-white text-[10px] font-bold tracking-wide">
+                    NAMED BEFORE YOU APPLY, WITH REAL VIEWER NUMBERS.
+                </p>
+            </div>
+
+
+
+
+
+
+
+            <div class="carousel-wrapper w-full flex flex-col items-center justify-center">
+
+                <div class="creator-carousel" id="creatorCarousel">
+
+                    <div class="creator-track">
+
+                        <!-- CARD 01 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CARD 02 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CARD 03 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CARD 04 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CARD 05 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CARD 06 -->
+                        <div
+                            class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
+
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                                style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                                <div class="flex gap-2 absolute top-4 right-4">
+                                    <div class="text-[8px] text-white border-[#2D354C] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                    <div class="text-[8px] text-[#FFD000] border-[#FFD000] border rounded-sm px-2 py-1">
+                                        TWITCH + YT
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <h1 class="text-white text-[12px]">[CREATOR 01]</h1>
+
+                                    <p class="text-white text-[8px] leading-relaxed">
+                                        Action & Roguelike Indie <br>
+                                        Deep-dive gameplay streams
+                                    </p>
+
+                                    <div class="bg-[#1C243D] w-full h-[1px]"></div>
+
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Average live viewers:</p>
+                                            <p class="text-[12px] text-[#FFD000]">[-]</p>
+                                        </div>
+
+                                        <div class="bg-[#1C243D] w-[1px] self-stretch"></div>
+
+                                        <div class="min-w-0">
+                                            <p class="text-[8px] text-white">Followers:</p>
+                                            <p class="text-[12px] text-white">[-]</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button id="prevBtn" type="button" aria-label="Previous card">&#8592;</button>
+                    <span class="carousel-counter" id="counter">1 / 6</span>
+                    <button id="nextBtn" type="button" aria-label="Next card">&#8594;</button>
+                </div>
+
+            </div>
+
+
+
+            <div class="w-full rounded-lg bg-gradient-to-r from-[#2D354C] via-[#1D2333] to-[#151926] p-[1px]">
+                <div
+                    class="w-full rounded-lg bg-gradient-to-r from-[#121622] via-[#141926] to-[#121622] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-white text-xs md:text-sm font-bold">
+                            Plus + [X] GENRE & SHORT-FORM CREATORS
+                        </h3>
+
+                        <p class="text-white text-[10px] md:text-[11px] font-medium italic">
+                            Across Twitch, YouTube, Instagram and TikTok, including English - speaking creators across
+                            India and Southeast Asia.
+                        </p>
+                        <div class="bg-[#FFD000] w-1/4 h-[1px]"></div>
+                    </div>
+
+                    <div class="hidden md:flex items-center shrink-0">
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+                        <div
+                            class="w-8 h-8 rounded-full bg-[#101524] border-[#2D354C] border-dashed border-[1px] -ml-1">
+                        </div>
+
+                    </div>
+
+                    <div class="border-[#3E6BFF] border-[1px] rounded-md text-[8px] text-white px-3 py-1">
+                        See all <span class="text-[#FFD000]">[N]</span> creators
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section>
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    PROOF
+                </p>
+
+                <h2 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                    PROVEN IN
+                    <span class="text-transparent tourney-outline">
+                        OUR PILOT
+                    </span>
+                </h2>
+            </div>
+
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 w-full my-2">
+
+                <!-- CARD 1 -->
+                <div
+                    class="min-w-0 rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] via-[#0D111B] to-[#090C14] p-3 sm:p-4 flex flex-col justify-between min-h-[190px]">
+
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFD21A]">
+                            ~4,000
+                        </h2>
+
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-1">
+                            NEARLY 4,000 PLAYS
+                        </h3>
+
+                        <p class="text-[11px] sm:text-xs text-white leading-relaxed mt-2">
+                            <span class="font-semibold">Players jumped straight into demos</span> directly from 5
+                            creators' streams -
+                            <span class="font-semibold">zero installs.</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-end gap-2 mt-4 flex-wrap">
+                        <div class="flex items-end gap-1.5">
+                            <div class="w-6 h-4 rounded bg-[#1B2949]"></div>
+                            <div class="w-6 h-5 rounded bg-[#253A68]"></div>
+                            <div class="w-6 h-7 rounded bg-[#28549A]"></div>
+                            <div class="w-6 h-9 rounded bg-[#317BF1]"></div>
+                        </div>
+
+                        <div class="border-2 border-[#00A5FF] rounded-lg px-2.5 py-2 text-center flex-1">
+                            <span class="text-white text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap">
+                                SHARED SESSIONS
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div
+                    class="min-w-0 rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] via-[#0D111B] to-[#090C14] p-3 sm:p-4 flex flex-col justify-between min-h-[190px]">
+
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFD21A]">
+                            3,600+
+                        </h2>
+
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-1">
+                            HIGH-INTENT PLAYERS
+                        </h3>
+
+                        <p class="text-[11px] sm:text-xs text-white leading-relaxed mt-2">
+                            Passed each game's engagement threshold.
+                            The <span class="font-semibold">players most likely</span> to wishlist on Steam.
+                        </p>
+                    </div>
+
+                    <div class="mt-5">
+                        <div class="w-full h-3 rounded-full bg-[#191F30] overflow-hidden">
+                            <div
+                                class="h-full w-[90%] rounded-full bg-gradient-to-r from-[#FFF08A] via-[#FFD21A] to-[#C99400]">
+                            </div>
+                        </div>
+
+                        <p class="text-[#FFD21A] font-extrabold text-[9px] sm:text-[10px] mt-2">
+                            90% ENGAGEMENT THRESHOLD PASS RATE
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div
+                    class="min-w-0 rounded-xl border border-[#1261C9] bg-gradient-to-br from-[#111622] via-[#0D111B] to-[#090C14] p-3 sm:p-4 flex flex-col justify-between min-h-[190px]">
+
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFD21A]">
+                            1 IN 3
+                        </h2>
+
+                        <h3 class="text-xs sm:text-sm font-bold text-white mt-1">
+                            VIEWERS CLICKED TO PLAY
+                        </h3>
+
+                        <p class="text-[11px] sm:text-xs text-white leading-relaxed mt-2">
+                            Compared against <span class="font-semibold">8% to 14% who click through to a Steam page for
+                                typical creator campaigns.</span>
+                        </p>
+                    </div>
+
+                    <div class="mt-4 flex flex-col gap-3">
+
+                        <!-- Centarius -->
+                        <div class="flex items-center gap-2">
+                            <p
+                                class="text-white text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap w-[105px] shrink-0">
+                                CENTARIUS (33%)
+                            </p>
+
+                            <div class="h-3 flex-1 rounded-full bg-[#1A2030] overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-gradient-to-r from-[#FFF08A] to-[#D7A900]">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Typical -->
+                        <div class="flex items-center gap-2">
+                            <p
+                                class="text-white text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap w-[105px] shrink-0">
+                                TYPICAL (8-14%)
+                            </p>
+
+                            <div class="h-3 flex-1 rounded-full bg-[#1A2030] overflow-hidden">
+                                <div class="h-full w-[36%] rounded-full bg-[#303B56]"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-white text-[8px]">
+                PILOT WITH TWO INDIE STUDIOS AND FIVE CREATORS, ACROSS LONG-FORM LIVESTREAMS, SHORT CLIPS AND CREATOR
+                DISCORDS.
+            </p>
+
+
+            <div
+                class="w-full min-h-[72px] mt-1 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-[#FFD000] text-xs md:text-sm font-bold">
+                        ”[Quote from a pilot studio]”
+                    </h3>
+
+                    <p class="text-white text-[10px] md:text-[11px] font-medium italic">
+                        [Name], [Studio]
+                    </p>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2 shrink-0">
+                    <div class="w-2 h-2 rounded-full bg-[#1C2945]"></div>
+                    <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
+                    <div class="w-5 h-5 rounded-full bg-[#3860FF]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
+                    <div class="w-5 h-5 rounded-full bg-[#FFD000]"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#3860FF]"></div>
+                    <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section>
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    MENTORS | PLUS PASS
+                </p>
+
+                <h2 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                    MENTORS
+                    <span class="text-transparent tourney-outline">
+                        IN YOUR CORNER
+                    </span>
+                </h2>
+                <p class="text-white text-[10px] font-bold tracking-wide">
+                    Get feedback on <span class="text-[#FFD000]">[design, store page, launch plan]</span> from industry
+                    mentors, and introductions to potential publishers where there's a fit.
+                </p>
+            </div>
+
+
+            <!-- MENTOR CARDS -->
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 my-4">
+
+                <!-- MENTOR 01 -->
+                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                    style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                    <div class="absolute bottom-3 right-3 text-right">
+                        <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
+                        <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
+                    </div>
+
+                </div>
+
+                <!-- MENTOR 02 -->
+                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                    style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                    <div class="absolute bottom-3 right-3 text-right">
+                        <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
+                        <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
+                    </div>
+
+                </div>
+
+                <!-- MENTOR 03 -->
+                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                    style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                    <div class="absolute bottom-3 right-3 text-right">
+                        <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
+                        <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
+                    </div>
+
+                </div>
+
+                <!-- MENTOR 04 -->
+                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                    style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+
+                    <div class="absolute bottom-3 right-3 text-right">
+                        <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
+                        <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <p class="text-sm font-bold italic text-white mt-4">
+                The Centarius team, playtest results, stream fit and launch advice from our producers and creator team.
+            </p>
+
+            <!-- SPONSOR HEADING -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mt-8 mb-4">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#FFD21A] whitespace-nowrap">
+                    ROUND 1 IS POWERED BY
+                </h3>
+
+                <div class="hidden sm:block h-px bg-[#202A40] flex-1"></div>
+
+                <p class="text-[10px] sm:text-xs font-bold text-[#64718E] sm:text-right">
+                    SPONSOR &amp; INCUBATOR SLOTS · TALENT PARTNERS
+                </p>
+            </div>
+
+
+            <!-- MAIN SPONSOR SLOTS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                <div
+                    class="min-h-[80px] rounded-xl border border-dashed border-[#3974FF] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
+                    <h3 class="text-xs sm:text-sm font-extrabold text-[#FFD21A]">
+                        [ TITLE SPONSOR LOGO SLOT ]
+                    </h3>
+                    <p class="text-[9px] font-bold text-[#64718E] mt-1.5">
+                        HEADLINE PROGRAM SPONSOR
+                    </p>
+                </div>
+
+                <div
+                    class="min-h-[80px] rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
+                    <h3 class="text-xs sm:text-sm font-extrabold text-[#D6DEEF]">
+                        [ PARTNER LOGO SLOT ]
+                    </h3>
+                    <p class="text-[9px] font-bold text-[#64718E] mt-1.5">
+                        WINNER PATHWAY PARTNER SLOT
+                    </p>
+                </div>
+
+                <div
+                    class="min-h-[80px] rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
+                    <h3 class="text-xs sm:text-sm font-extrabold text-[#D6DEEF]">
+                        [ PARTNER LOGO SLOT ]
+                    </h3>
+                    <p class="text-[9px] font-bold text-[#64718E] mt-1.5">
+                        PLATFORM / COMMUNITY SPONSOR
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- TALENT PARTNERS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+
+                <div
+                    class="min-h-[65px] rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center p-2.5 text-center">
+                    <h3 class="text-sm font-extrabold text-[#D6DEEF]">SIDEQUEST</h3>
+                    <p class="text-[9px] font-bold text-[#FFD21A] mt-1">TALENT PARTNER</p>
+                </div>
+
+                <div
+                    class="min-h-[65px] rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center p-2.5 text-center">
+                    <h3 class="text-sm font-extrabold text-[#D6DEEF]">NOT MANAGEMENT</h3>
+                    <p class="text-[9px] font-bold text-[#FFD21A] mt-1">TALENT PARTNER</p>
+                </div>
+
+                <div
+                    class="min-h-[65px] rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center p-2.5 text-center">
+                    <h3 class="text-sm font-extrabold text-[#D6DEEF]">Fenix Down</h3>
+                    <p class="text-[9px] font-bold text-[#FFD21A] mt-1">TALENT PARTNER</p>
+                </div>
+
+                <div
+                    class="min-h-[65px] rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center p-2.5 text-center">
+                    <h3 class="text-[10px] font-bold text-[#64718E]">[ PARTNER LOGO 04 ]</h3>
+                </div>
+
+            </div>
+
+
+
+        </section>
+
+
+
+        <section id="pricing">
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    PRICING | USD, PER ENTRY, PER ROUND
+                </p>
+
+                <div class="flex flex-col md:flex-row justify-between items-end">
+                    <h2 class="w-full md:w-1/2 text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                        SIMPLE,
+                        <span class="text-transparent tourney-outline">
+                            PUBLIC PRICING
+                        </span>
+                    </h2>
+                    <p class="w-full md:w-1/2 text-white text-[10px] font-bold tracking-wide">
+                        Get feedback on <span class="text-[#FFD000]">[design, store page, launch plan]</span> from
+                        industry mentors, and introductions to potential publishers where there's a fit.
+                    </p>
+                </div>
+
+            </div>
+
+
+
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
+
+                <!-- CARD 1 -->
+                <div class="relative w-full min-w-0">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 528 419"
+                        preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M2 377.5C2 379.333 2.5 383.5 4.5 385.5C6.5 387.5 25.3333 406 34.5 415C35.1667 416 37.7 418 42.5 418C47.3 418 358.5 418 513.5 418C517.833 417.667 526.5 414.6 526.5 405C526.5 395.4 526.5 326 526.5 292.5C526.5 290.667 525.8 286.6 523 285C520.2 283.4 515.167 278.667 513 276.5C512.167 275.167 510.5 271.9 510.5 269.5C510.5 266.5 511 262.5 513 260C514.6 258 521.333 252.167 524.5 249.5C525 249.167 526 247.7 526 244.5C526 241.3 526 107.167 526 40.5C526 39.3333 525.6 36.7 524 35.5L493.5 4C492.667 3 490.2 1 487 1H1V243.5C1 245 1.8 248.6 5 251C8.2 253.4 12.6667 257.333 14.5 259C15.1667 259.5 16.6 261.5 17 265.5C17.4 269.5 16.5 273.5 16 275C15.3333 276.167 13.3 279.1 10.5 281.5C7.7 283.9 5.66667 285.167 5 285.5C4 286.333 2 288.7 2 291.5C2 294.3 2 350 2 377.5Z"
+                            stroke-width="2" stroke="url(#paint0_linear_0_1)" />
+
+                        <path
+                            d="M1 2C1 1.44771 1.44772 1 2 1H490.07C490.344 1 490.607 1.11302 490.796 1.31252L525.719 38.2036C525.899 38.3936 525.997 38.6465 525.993 38.9081L525.517 67.0169C525.507 67.5625 525.062 68 524.517 68H2C1.44771 68 1 67.5523 1 67V2Z"
+                            fill="url(#paint1_linear_0_1)" />
+
+                        <defs>
+                            <linearGradient id="paint0_linear_0_1" x1="1" y1="1" x2="527" y2="418"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FDF5B6" />
+                                <stop offset="1" stop-color="#765A1A" />
+                            </linearGradient>
+
+                            <linearGradient id="paint1_linear_0_1" x1="1" y1="34.5" x2="526" y2="34.5"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F9F0B1" />
+                                <stop offset="0.5" stop-color="#E7C040" />
+                                <stop offset="1" stop-color="#A48E4F" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <div class="relative z-10 px-5 py-5 min-h-[320px] flex flex-col gap-4">
+                        <!-- CARD 1 CONTENT -->
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-black text-[10px] font-bold">FOUNDING PASS // 001–005</h3>
+                            <p class="text-[6px] text-black font-bold">50% OFF</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex gap-1 items-end mt-5">
+                                <h1 class="text-[#FFD000] text-5xl font-black">$20</h1>
+                                <p class="relative inline-block text-[#5D6780]">
+                                    $40
+                                    <span class="absolute left-0 top-1/2 w-full h-[2px] bg-[#F9CB00] -rotate-12"></span>
+                                </p>
+                            </div>
+                            <h1 class="text-xs text-white font-bold">FIRST 5 STUDIOS, <span class="text-[#FFD000]">HALF
+                                    PRICE</span></h1>
+                            <p class="text-white text-[10px] "><span class="text-[#FFD000]">✓</span> Everything in
+                                Standard</p>
+                            <p class="text-white text-[10px] "><span class="text-[#FFD000]">✓</span> In return: a short
+                                testimonial and a case study</p>
+                            <div class="flex flex-col gap-2">
+                                <h1 class="text-[#FFD000] text-[10px] font-bold">ALLOCATION: 2 CLAIMED · 3 REMAINING
+                                </h1>
+                                <div class="flex items-center w-full gap-2 justify-between">
+                                    <div class="bg-[#3E6BFF] w-1/5 h-3 rounded-md"></div>
+                                    <div class="bg-[#3E6BFF] w-1/5 h-3 rounded-md"></div>
+                                    <div class="bg-[#182036] w-1/5 h-3 rounded-md"></div>
+                                    <div class="bg-[#182036] w-1/5 h-3 rounded-md"></div>
+                                    <div class="bg-[#182036] w-1/5 h-3 rounded-md"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full flex flex-col items-center gap-2 mt-2">
+                            <p class="text-white text-[10px]">Apply now</p>
+                            <button
+                                class="w-full  bg-gradient-to-r from-[#FFF7B8] via-[#FFD000] to-[#B58200] text-xs font-bold cursor-pointer text-black px-4 py-2 rounded-lg">
+                                CLAIM A FOUNDING SPOT →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CARD 2 -->
+                <div class="relative w-full min-w-0">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 407 420"
+                        preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M1.89294 405.363C1.89294 402.717 1.77069 379.673 1.77069 377.838V291.761C1.77069 288.958 3.31208 286.59 4.08278 285.755C4.59657 285.422 6.16365 284.154 8.3216 281.752C10.4795 279.35 12.0466 276.414 12.5604 275.246C12.9458 273.745 13.6394 269.741 13.3311 265.738C13.0228 261.734 11.9182 259.732 11.4044 259.232C9.99144 257.564 6.549 253.627 4.08278 251.225C1.61656 248.822 1 245.219 1 243.718V13C1 6.37258 6.37258 1 13 1H375.558C378.024 1 379.925 3.0018 380.567 4.00269L404.073 35.531C405.306 36.7321 405.615 39.3678 405.615 40.5355V244.719C405.615 247.922 404.844 249.39 404.459 249.723C402.018 252.392 396.829 258.231 395.596 260.233C394.054 262.735 393.669 266.738 393.669 269.741C393.669 272.143 394.953 275.413 395.596 276.747C397.265 278.916 401.145 283.654 403.303 285.255C405.461 286.856 406 290.927 406 292.762V405.363C406 414.971 399.321 418.041 395.981 418.374C276.523 418.374 37.7068 418.875 34.0075 418.875C30.3081 418.875 8.2052 419.375 7.6914 418.374C4.12399 416.373 1.89294 410.868 1.89294 405.363Z"
+                            fill="url(#dark-card)" stroke="url(#dark-border)" stroke-width="2" />
+                        <defs>
+                            <linearGradient id="dark-card" x1="1" y1="1" x2="403" y2="415.5">
+                                <stop stop-color="#121825" />
+                                <stop offset=".5" stop-color="#181D2D" />
+                                <stop offset="1" stop-color="#080A10" />
+                            </linearGradient>
+                            <linearGradient id="dark-border" x1="1" y1="1" x2="481" y2="295">
+                                <stop stop-color="#343B55" />
+                                <stop offset="1" stop-color="#141823" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+
+                    <div class="relative z-10 px-5 py-5 min-h-[320px] flex flex-col gap-4">
+                        <!-- CARD 1 CONTENT -->
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-white text-[10px] font-bold">STANDARD PASS // R1</h3>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex gap-1 items-end mt-5">
+                                <h1 class="text-white text-5xl font-black">$40</h1>
+                                <p class="relative inline-block text-[#5D6780]">
+                                    Entry
+                                    <!-- <span class="absolute left-0 top-1/2 w-full h-[2px] bg-[#F9CB00] -rotate-12"></span> -->
+                                </p>
+                            </div>
+                            <h1 class="text-xs text-white font-bold">STANDARD</h1>
+                            <p class="text-white text-[10px] ">Guaranteed 10+ min creatorBrowser port and your Spotlight
+                                page and link</p>
+                            <p class="text-white text-[10px] font-bold">Player feedback and per-play analytics</p>
+                            <p class="text-white text-[10px] font-bold">Creator coverage: 10+ minutes from a named
+                                creator</p>
+                            <p class="text-white text-[10px] font-bold">Full report, vote eligibility and a shot at the
+                                winner’s campaign</p>
+
+                        </div>
+                        <div class="w-full flex flex-col items-center gap-2 mt-2">
+                            <p class="text-white text-[10px]">Apply now</p>
+
+                            <button
+                                class="w-full bg-[#060912] border-[#2D354C] border-[1px] text-xs font-bold cursor-pointer text-black px-4 py-2 rounded-lg text-white">
+                                RESERVE STANDARD →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CARD 3 -->
+                <div class="relative w-full min-w-0">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 456 420"
+                        preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M1.86394 377.5C1.86394 379.333 2.00098 402.357 2.00098 405C2.00098 410.5 4.50195 416 8.50098 418C9.07694 419 33.8541 418.5 38.001 418.5C42.1479 418.5 309.858 418 443.769 418C447.513 417.667 455 414.6 455 405C455 395.4 455 326 455 292.5C455 290.667 454.395 286.6 451.976 285C449.557 283.4 445.209 278.667 443.337 276.5C442.617 275.167 441.177 271.9 441.177 269.5C441.177 266.5 441.609 262.5 443.337 260C444.719 258 450.536 252.167 453.272 249.5C453.704 249.167 454.568 247.7 454.568 244.5C454.568 241.3 454.568 107.167 454.568 40.5C454.568 39.3333 454.222 36.7 452.84 35.5L426.49 4C425.77 3 423.639 1 420.874 1H1V243.5C1 245 1.69115 248.6 4.45576 251C7.22036 253.4 11.0793 257.333 12.6632 259C13.2391 259.5 14.4774 261.5 14.823 265.5C15.1686 269.5 14.3911 273.5 13.9591 275C13.3831 276.167 11.6264 279.1 9.20742 281.5C6.78839 283.9 5.03172 285.167 4.45576 285.5C3.59182 286.333 1.86394 288.7 1.86394 291.5C1.86394 294.3 1.86394 350 1.86394 377.5Z"
+                            stroke="url(#blue-border)" stroke-width="2" />
+
+                        <path
+                            d="M2 2C2 1.44771 2.44772 1 3 1H423.894C424.194 1 424.479 1.13488 424.669 1.36739L454.769 38.2175C454.918 38.4 454.998 38.6292 454.995 38.8647L454.583 67.0146C454.575 67.5611 454.13 68 453.583 68H3C2.44771 68 2 67.5523 2 67V2Z"
+                            fill="url(#blue-header)" />
+
+                        <defs>
+                            <linearGradient id="blue-border" x1="1" y1="1" x2="505" y2="346">
+                                <stop stop-color="#4D6EF5" />
+                                <stop offset="1" stop-color="#20306C" />
+                            </linearGradient>
+
+                            <linearGradient id="blue-header" x1="2" y1="34.5" x2="455" y2="34.5">
+                                <stop stop-color="#496AF6" />
+                                <stop offset=".5" stop-color="#486AF6" />
+                                <stop offset="1" stop-color="#496AF5" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <div class="relative z-10 px-5 py-5 min-h-[320px] flex flex-col gap-4">
+                        <!-- CARD 1 CONTENT -->
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-white text-[10px] font-bold">PLUS PASS // EARLY BIRD</h3>
+                            <p class="text-[6px] text-[#FFD000] font-bold">SAVE $20</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex gap-1 items-end mt-5">
+                                <h1 class="text-[#FFD000] text-5xl font-black">$79</h1>
+                                <p class="relative inline-block text-[#5D6780]">
+                                    $99
+                                    <span class="absolute left-0 top-1/2 w-full h-[2px] bg-[#3E6BFF] -rotate-12"></span>
+                                </p>
+                            </div>
+                            <h1 class="text-xs text-white font-bold">$79 EARLY BIRD UNTIL, <span
+                                    class="text-[#FFD000]">[DATE]</span></h1>
+                            <p class="text-white text-[10px] ">Everything in Standard</p>
+                            <p class="text-white text-[10px] font-bold">Mentor feedback and introductions to potential
+                                publishers where there’s a fit
+                                Button: Lock in early bird</p>
+                            <div class="flex flex-col gap-2">
+                                <div
+                                    class="flex bg-[#3E6BFF] w-1/5 h-3 rounded-md items-center w-full gap-2 justify-between">
+
+                                </div>
+                                <h1 class="text-[#FFD000] text-[10px] font-bold">+ MENTOR OR CENTARIUS TEAM REVIEW</h1>
+                            </div>
+                        </div>
+
+                        <div class="w-full flex flex-col items-center gap-2 mt-2">
+                            <p class="text-white text-[10px]">Apply now</p>
+
+                            <button
+                                class="w-full bg-[#060912] border-[#3E6BFF] border-[1px] text-xs font-bold cursor-pointer text-black px-4 py-2 rounded-lg text-white">
+                                LOCK IN EARLY BIRD PLUS →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="w-full flex items-center justify-center">
+                <div
+                    class="w-full md:w-10/12 bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-md">
+                    <div
+                        class="bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex flex-col md:flex-row items-center justify-between w-full gap-2 rounded-md">
+                        <div class="w-full md:w-1/3 flex flex-col gap-2 md:flex-col items-center md:items-start">
+                            <h1 class="text-[10px] font-bold text-white">CREATOR FEEDBACK <span
+                                    class="text-[#FFD000]">(ADD-ON)</span></h1>
+                            <div class="bg-[#3E6BFF] h-1 w-full rounded-md"></div>
+                        </div>
+                        <div class="w-full md:w-1/3">
+                            <p class="text-[8px] text-white text-center">AN IN-DEPTH REVIEW OF YOUR GAME FROM ONE OF OUR
+                                CREATORS: <br> LABELLED AS SPONSORED</p>
+                        </div>
+                        <div class="w-full md:w-1/3 flex items-center justify-between md:justify-center gap-2">
+                            <div
+                                class="border-[#3E496B] w-full border-[1px] rounded-md bg-[#151B2B] py-2 px-4 flex items-center justify-between gap-2">
+                                <h1 class="text-[#8C96AD] text-[8px]">WRITTEN</h1>
+                                <p class="text-[#FFD000] text-[8px] text-[10px] font-bold">FROM $99</p>
+                            </div>
+                            <div
+                                class="border-[#3E6BFF] w-full  border-[1px] rounded-md bg-[#151B2B] py-2 px-4 flex items-center justify-between gap-2">
+                                <h1 class="text-[#FFD000] text-[8px]">VIDEO REVIEW</h1>
+                                <p class="text-[#8C96AD] text-[10px] font-bold">$199+</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+        <section>
+            <div class="flex flex-col gap-2">
+                <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
+                    STRAIGHT ANSWERS FOR INDIE DEVS
+                </p>
+
+                <div class="flex flex-col md:flex-row justify-between items-end">
+                    <h2 class="w-full md:w-1/2 text-white text-2xl md:text-3xl font-bold uppercase leading-tight">
+                        QUICK
+                        <span class="text-transparent tourney-outline">
+                            FAQ
+                        </span>
+                    </h2>
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-2 my-4">
+
+                <!-- LEFT COLUMN -->
+                <div class="flex flex-col gap-2">
+
+                    <!-- FAQ 1 -->
+
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q1
+                                </div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">
+                                    DO I NEED TO BUILD A WEB VERSION?
+                                </h1>
+                            </div>
+
+                            <div
+                                class="bg-[#2E3752] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                No. Send a Unity, Godot or GameMaker demo and we port it to the browser. Unreal isn’t
+                                supported yet.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 2 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q2</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT IF YOU CAN'T PORT MY DEMO?
+                                </h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                You get a full refund.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q3</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WHY PAY WHEN FREE FESTIVALS
+                                    EXIST?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                A festival lists your game. Spotlight gets it played by creators and the community, with
+                                mentors and data at the end. Enter both.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 4 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q4
+                                </div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">
+                                    WHAT COUNTS AS COVERED?
+                                </h1>
+                            </div>
+
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                A named creator plays your game for at least 10 minutes on stream or video. If we miss
+                                that, your next round is free.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 5 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q5</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">DO YOU GUARANTEE PLAYS OR
+                                    WISHLISTS?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                No. How players respond depends on your game. We guarantee coverage, feedback and data.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 6 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q6</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">HOW ARE WINNERS CHOSEN?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                Signed-in players vote. Players who play more count a little more, within a cap.
+                                Creators vote too. Your pass never affects votes.
+                            </p>
+                        </div>
+                    </details>
+
+
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="flex flex-col gap-2">
+                    <!-- FAQ 7 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q7</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT DO MENTORS DO?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                They review your game, give feedback and connect you with potential publishers where
+                                there’s a fit. We can’t promise a deal.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 8 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q8</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT DATA DO I GET?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                Per-play analytics: who played, for how long and where they came from, plus a full
+                                report at the end of the round.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 9 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q9</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WILL THERE BE SPONSOR BRANDING
+                                    ON MY PAGE?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                Yes. Spotlight pages and the home page carry a sponsor slot. Your game stays the focus.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 10 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q10</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">DO I KEEP MY DATA AND RIGHTS?
+                                </h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                Your game stays yours. [Feedback and analytics are yours to use after the round: to
+                                confirm.] You give us permission to host your demo and feature it during the round.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 11 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q11</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">DO YOU ACCEPT GAMES MADE WITH
+                                    GENERATIVE AI?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                [Our policy, in one or two plain sentences: to confirm.]
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 12 -->
+                    <details
+                        class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                        <summary
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    Q12</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">DOES ENTERING AFFECT OTHER
+                                    FESTIVALS OR SHOWCASES?</h1>
+                            </div>
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                <span class="faq-plus">+</span>
+                                <span class="faq-minus">−</span>
+                            </div>
+                        </summary>
+
+                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                                [Answer to confirm before publishing.]
+                            </p>
+                        </div>
+                    </details>
+
+
+
+                </div>
+
+            </div>
+            <div class="-mt-2">
+                <!-- FAQ 13 -->
+                <details class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
+                    <summary
+                        class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div
+                                class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                Q13</div>
+                            <h1 class="text-[10px] sm:text-xs font-bold text-white">WHEN DOES ROUND 1 RUN?</h1>
+                        </div>
+                        <div
+                            class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                            <span class="faq-plus">+</span>
+                            <span class="faq-minus">−</span>
+                        </div>
+                    </summary>
+
+                    <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
+                            Entries open in January. Round 1 goes live in mid-February and runs for three weeks. [Exact
+                            dates.]
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="demo-shape my-4">
+                <div class="demo-shape-inner">
+                    <div>
+                        <h1 class="text-sm md:text-xl text-white font-bold">
+                            YOUR DEMO, <br>
+                            <span class="text-[#FFD000] tourney-outline">ONE CLICK FROM EVERY PLAYER.</span>
+                        </h1>
+                        <p class="text-[8px] md:text-[11px] text-[#C6D0E3] font-bold mt-2">
+                            ENTRIES CLOSE <span class="text-[#FFD000]">[DATE].</span>
+                            SPOTS ARE LIMITED BY HOW MANY GAMES OUR CREATORS CAN COVER.
+                        </p>
+                    </div>
+
+                    <div class="demo-cta">
+                        CLAIM YOUR SPOT
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1A233A] h-[2px] w-full mt-20">
+
+            </div>
+
+            <div class="flex items-center justify-between my-4">
+                <h1 class="text-[10px] text-white">Indie Spotlight by Centarius</h1>
+                <h1 class="text-[10px] text-white">Instagram • YouTube</h1>
+                <h1 class="text-[10px] text-white">Terms • Privacy Policy • Refund Policy</h1>
+            </div>
+
+
+
+
+
+            
+        </section>
+
+
+
+
+
+
+    </div>
+
+</body>
+<script>
+    const carousel = document.getElementById("creatorCarousel");
+    const track = carousel.querySelector(".creator-track");
+    const originalGroup = track.querySelector(".creator-group");
+
+    const clonedGroup = originalGroup.cloneNode(true);
+    track.appendChild(clonedGroup);
+
+    let paused = false;
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    let animationFrame;
+
+    const speed = 0.35;
+
+    function getLoopPoint() {
+        return originalGroup.getBoundingClientRect().width;
+    }
+
+    function animate() {
+        if (!paused && !dragging) {
+            carousel.scrollLeft += speed;
+
+            const loopPoint = getLoopPoint();
+
+            if (carousel.scrollLeft >= loopPoint) {
+                carousel.scrollLeft -= loopPoint;
+            }
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    carousel.addEventListener("mouseenter", () => {
+        paused = true;
+    });
+
+    carousel.addEventListener("mouseleave", () => {
+        if (!dragging) paused = false;
+    });
+
+    carousel.addEventListener("mousedown", (e) => {
+        dragging = true;
+        paused = true;
+        startX = e.pageX;
+        startScroll = carousel.scrollLeft;
+    });
+
+    window.addEventListener("mouseup", () => {
+        if (dragging) {
+            dragging = false;
+            paused = carousel.matches(":hover");
+        }
+    });
+
+    carousel.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        e.preventDefault();
+        carousel.scrollLeft = startScroll - (e.pageX - startX);
+    });
+
+    carousel.addEventListener("touchstart", () => {
+        paused = true;
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", () => {
+        paused = false;
+    }, { passive: true });
+
+    animate();
+</script>
+
+
+<script>
+    const plans = {
+        founding: {
+            price: 20,
+            oldPrice: 40,
+            discount: "50% OFF",
+            label: "FIRST 5 FOUNDING (-50%)",
+            discountAmount: "-$20.00",
+            button: "CLAIM MY FOUNDING SPOT"
+        },
+        standard: {
+            price: 40,
+            oldPrice: null,
+            discount: "",
+            label: "STANDARD ENTRY",
+            discountAmount: "$0.00",
+            button: "CLAIM MY STANDARD SPOT"
+        },
+        early: {
+            price: 79,
+            oldPrice: null,
+            discount: "",
+            label: "EARLY BIRD PLUS",
+            discountAmount: "$0.00",
+            button: "CLAIM MY EARLY BIRD PLUS"
+        }
+    };
+
+    const planTabs = document.querySelectorAll(".plan-tab");
+
+    planTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const selectedPlan = plans[tab.dataset.plan];
+
+            planTabs.forEach(item => item.classList.remove("active"));
+            tab.classList.add("active");
+
+            document.getElementById("mainPrice").textContent = "$" + selectedPlan.price;
+            document.getElementById("oldPrice").textContent = selectedPlan.oldPrice ? "$" + selectedPlan.oldPrice : "";
+            document.getElementById("discount").textContent = selectedPlan.discount;
+            document.getElementById("discountLabel").textContent = selectedPlan.label;
+            document.getElementById("discountAmount").textContent = selectedPlan.discountAmount;
+            document.getElementById("totalPrice").textContent = "$" + selectedPlan.price + " USD";
+            document.getElementById("submitText").textContent = selectedPlan.button;
+        });
+    });
+
+
+    const engineOptions = document.querySelectorAll(".engine-option");
+
+    engineOptions.forEach(option => {
+        option.addEventListener("click", () => {
+            engineOptions.forEach(item => item.classList.remove("active"));
+            option.classList.add("active");
+        });
+    });
+
+    const studioForm = document.getElementById("studioForm");
+    const formMessage = document.getElementById("formMessage");
+
+    studioForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!studioForm.checkValidity()) {
+            studioForm.reportValidity();
+            return;
+        }
+
+        const selectedPlan = document.querySelector(".plan-tab.active").dataset.plan;
+        const selectedEngine = document.querySelector('input[name="engine"]:checked').value;
+
+        formMessage.textContent =
+            "Form validated! Selected plan: " +
+            selectedPlan +
+            " | Engine: " +
+            selectedEngine +
+            ". Connect your backend to save this submission.";
+
+        formMessage.classList.remove("hidden");
+    });
+</script>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const carousel = document.getElementById("creatorCarousel");
+        const cards = Array.from(
+            carousel.querySelectorAll(".creator-card")
+        );
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const counter = document.getElementById("counter");
+
+        const total = cards.length;
+
+        let activeIndex = 0;
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+
+        function updateCarousel() {
+
+            cards.forEach((card, index) => {
+
+                card.classList.remove("active", "prev", "next");
+
+                if (index === activeIndex) {
+                    card.classList.add("active");
+                } else if (index === activeIndex - 1) {
+                    card.classList.add("prev");
+                } else if (index === activeIndex + 1) {
+                    card.classList.add("next");
+                }
+
+            });
+
+            counter.textContent =
+                (activeIndex + 1) + " / " + total;
+
+            prevBtn.disabled = activeIndex === 0;
+            nextBtn.disabled = activeIndex === total - 1;
+        }
+
+        function nextSlide() {
+            if (activeIndex < total - 1) {
+                activeIndex++;
+                updateCarousel();
+            }
+        }
+
+        function prevSlide() {
+            if (activeIndex > 0) {
+                activeIndex--;
+                updateCarousel();
+            }
+        }
+
+        nextBtn.addEventListener("click", nextSlide);
+        prevBtn.addEventListener("click", prevSlide);
+
+        carousel.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+
+            startX = e.clientX;
+            startY = e.clientY;
+            dragging = true;
+        });
+
+        window.addEventListener("pointerup", function (e) {
+            if (!dragging) return;
+
+            const diffX = e.clientX - startX;
+            const diffY = e.clientY - startY;
+
+            if (
+                Math.abs(diffX) > 40 &&
+                Math.abs(diffX) > Math.abs(diffY)
+            ) {
+                if (diffX < 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+
+            dragging = false;
+        });
+
+        window.addEventListener("pointercancel", function () {
+            dragging = false;
+        });
+
+        cards.forEach((card) => {
+            card.addEventListener("click", function () {
+                if (card.classList.contains("next")) {
+                    nextSlide();
+                } else if (card.classList.contains("prev")) {
+                    prevSlide();
+                }
+            });
+        });
+
+        updateCarousel();
+
+    });
+</script>
+
+</html>
