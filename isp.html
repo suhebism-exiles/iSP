@@ -21,6 +21,10 @@
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Tourney:wght@100;200;300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+
+
+
+
 </head>
 
 <style>
@@ -329,13 +333,91 @@
             padding: 11px;
         }
     }
+
+    /* ANIMATED DEMO CARD BACKGROUND */
+    .demo-shape {
+        padding: 2px;
+        background: linear-gradient(120deg,
+                #739CFF,
+                #375ED1,
+                #1B306E,
+                #739CFF);
+        background-size: 300% 300%;
+        animation: demoBorderMove 6s ease infinite;
+        border-radius: 22px;
+        clip-path: polygon(0 0,
+                96% 0,
+                100% 24%,
+                100% 100%,
+                0 100%);
+    }
+
+    .demo-shape-inner {
+        background: linear-gradient(120deg,
+                #161C2E,
+                #24365C,
+                #06080D,
+                #182033,
+                #161C2E);
+        background-size: 300% 300%;
+        animation: demoBackgroundMove 9s ease infinite;
+
+        border-radius: 20px;
+        padding: 24px 30px;
+        clip-path: polygon(0 0,
+                96% 0,
+                100% 24%,
+                100% 100%,
+                0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    @keyframes demoBorderMove {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @keyframes demoBackgroundMove {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .demo-shape,
+        .demo-shape-inner {
+            animation: none;
+        }
+    }
 </style>
+
 
 <style>
     .carousel-wrapper {
         width: 100%;
-        max-width: 1100px;
-        padding: 20px;
+        max-width: 1400px;
+        padding: 0;
         margin: 0 auto;
     }
 
@@ -363,31 +445,55 @@
         left: 50%;
         opacity: 0;
         visibility: hidden;
-        transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
         transform-style: preserve-3d;
+        transition:
+            transform 0.5s ease,
+            opacity 0.5s ease,
+            visibility 0.5s ease;
         cursor: pointer;
     }
 
+    /* CENTRE CARD */
     .creator-card.active {
         opacity: 1;
         visibility: visible;
-        z-index: 3;
+        z-index: 5;
         transform: translate(-50%, -50%) translateZ(80px);
         cursor: default;
     }
 
+    /* FIRST LEFT AND RIGHT */
     .creator-card.prev {
-        opacity: 0.7;
+        opacity: 0.75;
         visibility: visible;
-        z-index: 2;
-        transform: translate(calc(-50% - 250px), -50%) rotateY(35deg) scale(0.78);
+        z-index: 4;
+        transform:
+            translate(calc(-50% - 250px), -50%) rotateY(35deg) scale(0.78);
     }
 
     .creator-card.next {
-        opacity: 0.7;
+        opacity: 0.75;
+        visibility: visible;
+        z-index: 4;
+        transform:
+            translate(calc(-50% + 250px), -50%) rotateY(-35deg) scale(0.78);
+    }
+
+    /* SECOND LEFT AND RIGHT */
+    .creator-card.prev2 {
+        opacity: 0.45;
         visibility: visible;
         z-index: 2;
-        transform: translate(calc(-50% + 250px), -50%) rotateY(-35deg) scale(0.78);
+        transform:
+            translate(calc(-50% - 420px), -50%) rotateY(45deg) scale(0.58);
+    }
+
+    .creator-card.next2 {
+        opacity: 0.45;
+        visibility: visible;
+        z-index: 2;
+        transform:
+            translate(calc(-50% + 420px), -50%) rotateY(-45deg) scale(0.58);
     }
 
     .carousel-controls {
@@ -395,7 +501,6 @@
         justify-content: center;
         align-items: center;
         gap: 20px;
-        margin-top: 20px;
     }
 
     .carousel-controls button {
@@ -421,6 +526,20 @@
         text-align: center;
     }
 
+    /* TABLET */
+    @media (max-width: 1023px) {
+        .creator-wrapper {
+            max-width: 100%;
+        }
+
+        .creator-card.prev2,
+        .creator-card.next2 {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    /* MOBILE */
     @media (max-width: 600px) {
         .creator-carousel {
             height: 330px;
@@ -432,17 +551,401 @@
         }
 
         .creator-card.prev {
-            transform: translate(calc(-50% - 145px), -50%) rotateY(30deg) scale(0.7);
+            transform:
+                translate(calc(-50% - 145px), -50%) rotateY(30deg) scale(0.7);
         }
 
         .creator-card.next {
-            transform: translate(calc(-50% + 145px), -50%) rotateY(-30deg) scale(0.7);
+            transform:
+                translate(calc(-50% + 145px), -50%) rotateY(-30deg) scale(0.7);
         }
     }
 </style>
 
+
+<style>
+    /* Scroll reveal animation */
+    .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition:
+            opacity 0.9s ease,
+            transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Optional stagger effect */
+    .reveal-delay-1 {
+        transition-delay: 0.15s;
+    }
+
+    .reveal-delay-2 {
+        transition-delay: 0.3s;
+    }
+
+    .reveal-delay-3 {
+        transition-delay: 0.45s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+</style>
+
+
+
+<style>
+    .animated-gradient {
+        background: linear-gradient(120deg,
+                #10182B,
+                #17264A,
+                #080B13,
+                #061029,
+                #10182B);
+        background-size: 300% 300%;
+        animation: gradientMove 8s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+</style>
+
+
+
+
+<style>
+    .step-circle {
+        animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 2px rgba(51, 102, 255, 0.3);
+        }
+
+        50% {
+            transform: scale(1.25);
+            box-shadow: 0 0 12px rgba(51, 102, 255, 0.8);
+        }
+    }
+
+    /* Yellow active circle */
+    .step-circle.active {
+        animation: yellowPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes yellowPulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 5px rgba(255, 208, 0, 0.4);
+        }
+
+        50% {
+            transform: scale(1.3);
+            box-shadow: 0 0 16px rgba(255, 208, 0, 0.9);
+        }
+    }
+</style>
+
+
+<style>
+    .animated-apply {
+        background: linear-gradient(120deg,
+                #070A13,
+                #111A30,
+                #17264A,
+                #090D18,
+                #141E36,
+                #070A13);
+        background-size: 300% 300%;
+        animation: applyGradient 7s ease infinite;
+    }
+
+    @keyframes applyGradient {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+
+    .quote-card {
+        position: relative;
+        isolation: isolate;
+        border: none;
+        background: linear-gradient(120deg, #111A2E, #080B13);
+    }
+
+    .quote-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(120deg,
+                #D9B600,
+                #3860FF,
+                #111A2E,
+                #FFD000,
+                #263A70,
+                #D9B600);
+        background-size: 300% 300%;
+        animation: quoteBorderMove 5s ease infinite;
+
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    @keyframes quoteBorderMove {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .quote-card::before {
+            animation: none;
+        }
+    }
+
+
+    .quote-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .quote-dots>div {
+        animation: dotFlow 4s ease-in-out infinite;
+    }
+
+    /* Each circle moves with a slight delay */
+    .quote-dots>div:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .quote-dots>div:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .quote-dots>div:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    .quote-dots>div:nth-child(4) {
+        animation-delay: 0.6s;
+    }
+
+    .quote-dots>div:nth-child(5) {
+        animation-delay: 0.8s;
+    }
+
+    .quote-dots>div:nth-child(6) {
+        animation-delay: 1s;
+    }
+
+    .quote-dots>div:nth-child(7) {
+        animation-delay: 1.2s;
+    }
+
+    .quote-dots>div:nth-child(8) {
+        animation-delay: 1.4s;
+    }
+
+    @keyframes dotFlow {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        25% {
+            transform: translateY(-7px) scale(1.15);
+        }
+
+        50% {
+            transform: translateY(0) scale(0.9);
+        }
+
+        75% {
+            transform: translateY(7px) scale(1.1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .quote-dots>div {
+            animation: none;
+        }
+    }
+
+
+    .creator-feedback-border {
+        position: relative;
+        isolation: isolate;
+        background: linear-gradient(120deg, #3E496B, #3E6BFF, #21283B, #3E496B);
+        background-size: 300% 300%;
+        animation: feedbackBorder 7s ease infinite;
+        overflow: hidden;
+    }
+
+    .creator-feedback-inner {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(110deg, #151B2B, #171E30, #06080D);
+    }
+
+    .creator-feedback-inner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(100deg,
+                transparent,
+                rgba(62, 107, 255, 0.10),
+                rgba(140, 170, 255, 0.18),
+                transparent);
+        transform: skewX(-20deg);
+        animation: feedbackSweep 6s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes feedbackBorder {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @keyframes feedbackSweep {
+
+        0%,
+        15% {
+            left: -100%;
+        }
+
+        65%,
+        100% {
+            left: 150%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .creator-feedback-border,
+        .creator-feedback-inner::before {
+            animation: none;
+        }
+    }
+</style>
+
+
+<style>
+    .creator-card>div {
+        background-size: 100%;
+        background-position: center;
+        transition: background-size 0.6s ease-in-out;
+    }
+
+    .creator-card:hover>div {
+        background-size: 110%;
+    }
+
+    .mentor-card {
+        background-size: 100%;
+        background-position: center;
+        transition: background-size 0.6s ease-in-out;
+    }
+
+    .mentor-card:hover {
+        background-size: 110%;
+    }
+
+
+    .founding-cta {
+        background: linear-gradient(110deg,
+                #FFF5A8 0%,
+                #BA8600 35%,
+                #FFF5A8 50%,
+                #BA8600 70%,
+                #FFF5A8 100%);
+        background-size: 250% 100%;
+        animation: goldShimmer 4s ease-in-out infinite;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .founding-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 18px rgba(255, 208, 0, 0.35);
+    }
+
+    @keyframes goldShimmer {
+        0% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: -100% 50%;
+        }
+    }
+</style>
+
+
 <body class="bg-[#07090F]">
-    <div class="flex flex-col w-full max-w-[1800px] mx-auto px-6 md:px-10 xl:px-20 flex gap-10 py-4">
+    <div class="flex flex-col w-full max-w-[1800px] mx-auto px-6 md:px-10 xl:px-20 flex gap-4 md:gap-10 py-4">
         <section class="w-full flex flex-col gap-4">
             <div class="flex items-center gap-2 md:gap-8">
                 <button class="bg-[#FFD000] rounded-md py-1 px-8 text-[8px] md:text-sm">INDIE SPOTLIGHT BY
@@ -472,8 +975,10 @@
                     </div>
                     <div class="flex gap-4">
                         <a href="#pricing"
-                            class="bg-gradient-to-r from-[#FFF5A8] to-[#BA8600] p-2 md:p-3 rounded-md text-[10px] md:text-xs font-black">Claim
-                            a Founding spot ($20)</a>
+                            class="founding-cta inline-block p-2 md:p-3 rounded-md text-[10px] md:text-xs font-black text-black">
+                            Claim a Founding spot ($20)
+                        </a>
+
                         <!-- <div class="text-white text-[10px] md:text-xs font-black p-2 md:p-3 rounded-md border-[1px] border-[#3860E5] cursor-pointer">See how it works</div> -->
                     </div>
                     <div class="flex flex-col gap-1">
@@ -482,54 +987,60 @@
                         <section class="grid grid-cols-1 md:grid-cols-2 gap-3 w-full min-w-0">
 
                             <!-- CREATORS PARTNER -->
-                            <div class="w-full min-w-0">
+                            <div class="w-full flex flex-col gap-2 min-w-0">
                                 <h1 class="text-[#F9CB00] uppercase font-bold text-[10px] ">Creators Partner</h1>
-                                <p class="text-[8px] text-white mb-2">meet with our best</p>
+                                <!-- <p class="text-[8px] text-white mb-2">meet with our best</p> -->
 
                                 <div class="grid grid-cols-2 gap-2 w-full min-w-0">
 
                                     <!-- CREATOR 1 -->
-                                                                        <div class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
-    <div class="bg-[#121622] bg-cover bg-center rounded-lg p-2 flex flex-col min-h-[115px] relative overflow-hidden"
-         style="background-image: linear-gradient(to top, rgba(18,22,34,0.95), rgba(18,22,34,0.15)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
+                                        <div class="bg-[#121622] bg-cover bg-center rounded-lg p-2 flex flex-col min-h-[115px] relative overflow-hidden"
+                                            style="background-image: linear-gradient(to top, rgba(18,22,34,0.95), rgba(18,22,34,0.15)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
-        <div class="flex gap-1 absolute top-2 right-2">
-            <span class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
-            <span class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
-        </div>
+                                            <div class="flex gap-1 absolute top-2 right-2">
+                                                <span
+                                                    class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
+                                                <span
+                                                    class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
+                                            </div>
 
-        <div class="mt-auto flex flex-col gap-1 min-w-0">
-            <h2 class="text-white text-[8px] truncate">[CREATOR 05]</h2>
-        </div>
+                                            <div class="mt-auto flex flex-col gap-1 min-w-0">
+                                                <h2 class="text-white text-[8px] truncate">[CREATOR 05]</h2>
+                                            </div>
 
-    </div>
-</div>
+                                        </div>
+                                    </div>
 
                                     <!-- CREATOR 2 -->
-                                    <div class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
-    <div class="bg-[#121622] bg-cover bg-center rounded-lg p-2 flex flex-col min-h-[115px] relative overflow-hidden"
-         style="background-image: linear-gradient(to top, rgba(18,22,34,0.95), rgba(18,22,34,0.15)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
+                                    <div
+                                        class="min-w-0 bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926] rounded-lg p-[1px]">
+                                        <div class="bg-[#121622] bg-cover bg-center rounded-lg p-2 flex flex-col min-h-[115px] relative overflow-hidden"
+                                            style="background-image: linear-gradient(to top, rgba(18,22,34,0.95), rgba(18,22,34,0.15)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
-        <div class="flex gap-1 absolute top-2 right-2">
-            <span class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
-            <span class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
-        </div>
+                                            <div class="flex gap-1 absolute top-2 right-2">
+                                                <span
+                                                    class="text-[6px] text-white border border-[#2D354C] rounded-sm px-1 py-[2px]">TWITCH</span>
+                                                <span
+                                                    class="text-[6px] text-[#FFD000] border border-[#FFD000] rounded-sm px-1 py-[2px]">YT</span>
+                                            </div>
 
-        <div class="mt-auto flex flex-col gap-1 min-w-0">
-            <h2 class="text-white text-[8px] truncate">[CREATOR 05]</h2>
-        </div>
+                                            <div class="mt-auto flex flex-col gap-1 min-w-0">
+                                                <h2 class="text-white text-[8px] truncate">[CREATOR 05]</h2>
+                                            </div>
 
-    </div>
-</div>
+                                        </div>
+                                    </div>
 
                                 </div>
                             </div>
 
 
                             <!-- PARTNER LOGOS -->
-                            <div class="w-full min-w-0">
+                            <div class="w-full flex flex-col gap-2 min-w-0">
                                 <h1 class="text-[#F9CB00] uppercase font-bold text-[10px]">Partner LOGOS</h1>
-                                <p class="text-[8px] text-white mb-2">meet with our best</p>
+                                <!-- <p class="text-[8px] text-white mb-2">meet with our best</p> -->
                                 <div class="grid grid-cols-5 gap-1 w-full min-w-0">
 
                                     <!-- LOGO 1 -->
@@ -624,7 +1135,7 @@
 
                     <!-- CTA -->
                     <div class="mt-5 text-center">
-                        <p class="text-white text-sm font-extrabold">
+                        <p class="text-white text-[10px] md:text-sm font-extrabold">
                             Ready to submit your build?
                             <a href="#apply" class="text-[#F9CB00]">
                                 Apply now →
@@ -636,7 +1147,6 @@
 
             </div>
         </section>
-
 
         <section class="section w-full flex flex-col gap-5">
             <div class="flex flex-col gap-2">
@@ -651,63 +1161,59 @@
                     </span>
                 </h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+            <div class="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <svg viewBox="0 0 24 24" class="w-4 h-4">
                                 <path d="M7 3V21L21 12L7 3Z" fill="#FFD000" />
                             </svg>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             PLAYABLE IN ONE CLICK
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         We make your demo instantly playable in the browser, with no downloads. One link reaches far
                         more players than a download ever could.
                     </p>
                 </div>
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2.5">
                                 <path d="M5 12L10 17L20 6" />
                             </svg>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             FEEDBACK FROM REAL PLAYERS
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         The Centarius community plays your game in a click and tells you what works, while you can still
                         change it.
                     </p>
                 </div>
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2">
                                 <circle cx="12" cy="12" r="7" />
                             </svg>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             CREATORS ON YOUR GAME
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         A named creator plays it for 10+ minutes on stream or video.
                     </p>
                 </div>
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <svg viewBox="0 0 24 24" class="w-4 h-4">
@@ -715,45 +1221,43 @@
                                 <path d="M16 19V4H20V19H16Z" fill="#FFD000" />
                             </svg>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             PER-PLAY ANALYTICS
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         See who played, for how long and where they came from, with their feedback built in. Detail you
                         rarely get anywhere else.
                     </p>
                 </div>
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#FFD000" stroke-width="2.5">
                                 <path d="M7 17L17 7M8 7H17V16" />
                             </svg>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             MENTORS IN YOUR CORNER
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         Industry mentors review your game and connect you with potential publishers.
                         <span class="text-[#3860E5]">Plus pass.</span>
                     </p>
                 </div>
-                <div
-                    class="min-h-[150px] p-4 rounded-lg border border-[#1C2945] bg-gradient-to-br from-[#10182B] to-[#080B13]">
-                    <div class="flex items-center gap-2 mb-4">
+                <div class="animated-gradient min-h-[100px] p-4 rounded-lg border border-[#1C2945]">
+                    <div class="flex items-center gap-2 mb-1">
                         <div
                             class="w-8 h-8 shrink-0 rounded-md border border-[#3860E5] flex items-center justify-center">
                             <div class="w-4 h-1 rounded-full bg-[#FFD000]"></div>
                         </div>
-                        <h3 class="text-white text-[11px] md:text-xs font-bold">
+                        <h3 class="text-white text-[10px] md:text-xs font-bold">
                             A PAID CAMPAIGN FOR THE WINNER
                         </h3>
                     </div>
-                    <p class="text-white text-[10px] md:text-[11px] leading-[1.5]">
+                    <p class="text-white text-[8px] md:text-[11px]">
                         Players vote. The top-voted
                         <span class="text-[#FFD000]">[game / X games]</span>
                         get a paid marketing campaign from Centarius.
@@ -762,7 +1266,7 @@
 
             </div>
             <div
-                class="w-full min-h-[72px] mt-1 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                class="quote-card w-full min-h-[72px] mt-1 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
 
                 <div class="flex flex-col gap-1">
                     <h3 class="text-[#FFD000] text-xs md:text-sm font-bold">
@@ -774,7 +1278,7 @@
                     </p>
                 </div>
 
-                <div class="hidden md:flex items-center gap-2 shrink-0">
+                <div class="quote-dots hidden md:flex items-center shrink-0">
                     <div class="w-2 h-2 rounded-full bg-[#1C2945]"></div>
                     <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
                     <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
@@ -788,15 +1292,6 @@
             </div>
 
         </section>
-
-
-
-
-
-
-
-
-
 
         <section class="section w-full flex flex-col gap-5">
 
@@ -819,68 +1314,79 @@
                     class="w-full flex items-center gap-2 p-3 sm:p-4 bg-gradient-to-r from-[#080C16] via-[#111A2F] to-[#080C16] rounded-md">
 
                     <div class="flex-1 min-w-0 flex items-center gap-1">
-                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#FFD000]">
+                        <div
+                            class="step-circle w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#FFD000]">
                         </div>
                         <div class="bg-[#1E293B] h-[1px] flex-1"></div>
                     </div>
 
                     <div class="flex-1 min-w-0 flex items-center gap-1">
-                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
+                        <div
+                            class="step-circle w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
                         </div>
                         <div class="bg-[#1E293B] h-[1px] flex-1"></div>
                     </div>
 
                     <div class="flex-1 min-w-0 flex items-center gap-1">
-                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
+                        <div
+                            class="step-circle w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#090D18] rounded-full border border-[#3366FF]">
                         </div>
                         <div class="bg-[#1E293B] h-[1px] flex-1"></div>
                     </div>
 
                     <div class="flex-1 min-w-0 flex items-center gap-1">
-                        <div class="w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#FFD000] rounded-full border border-[#FFD000]">
+                        <div
+                            class="step-circle active w-3 h-3 sm:w-4 sm:h-4 shrink-0 bg-[#FFD000] rounded-full border border-[#FFD000]">
                         </div>
                         <div class="bg-[#1E293B] h-[1px] flex-1"></div>
                     </div>
 
                 </div>
             </div>
-            <div class="w-full flex flex-col md:flex-row items-start gap-4">
-                <div
-                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
-                    <div
-                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
-                        <h1 class="text-white text-sm font-bold">APPLY.</h1>
-                        <p class="text-white text-xs">Two minutes, start to finish.</p>
+            <div class="w-full grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+
+                <!-- CARD 1 -->
+                <div class="bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md h-full">
+                    <div class="animated-apply h-full p-3 rounded-md">
+                        <h1 class="text-white text-xs font-bold">APPLY.</h1>
+                        <p class="text-white text-[11px] mt-1">Two minutes, start to finish.</p>
                     </div>
                 </div>
-                <div
-                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
-                    <div
-                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
-                        <h1 class="text-white text-sm font-bold">WE PORT IT.</h1>
-                        <p class="text-white text-xs">Send your Unity, Godot or GameMaker demo. We get it running in the
-                            browser.</p>
-                        <p class="text-[#FFD000] text-xs">[TURNAROUND: X DAYS]</p>
+
+                <!-- CARD 2 -->
+                <div class="bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md h-full">
+                    <div class="animated-apply h-full p-3 rounded-md">
+                        <h1 class="text-white text-xs font-bold">WE PORT IT.</h1>
+                        <p class="text-white text-[11px] mt-1">
+                            Send your Unity, Godot or GameMaker demo. We get it running in the browser.
+                        </p>
+                        <p class="text-[#FFD000] text-[10px] mt-2">[TURNAROUND: X DAYS]</p>
                     </div>
                 </div>
-                <div
-                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
-                    <div
-                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
-                        <h1 class="text-white text-sm font-bold">PLAYERS PLAY.</h1>
-                        <p class="text-white text-xs">Three weeks of creator streams and community play. Feedback and
-                            analytics arrive as it happens.</p>
+
+                <!-- CARD 3 -->
+                <div class="bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md h-full">
+                    <div class="animated-apply h-full p-3 rounded-md">
+                        <h1 class="text-white text-xs font-bold">PLAYERS PLAY.</h1>
+                        <p class="text-white text-[11px] mt-1">
+                            Three weeks of creator streams and community play. Feedback and analytics arrive as it
+                            happens.
+                        </p>
                     </div>
                 </div>
-                <div
-                    class="w-full md:w-1/4 flex flex-col items-center gap-1 bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md">
-                    <div
-                        class="w-full bg-gradient-to-br from-[#070A13] via-[#0A0F1D] via-[#090D18] via-[#141E36] to-[#070A13] p-4 rounded-md">
-                        <h1 class="text-white text-sm font-bold">THE COMMUNITY VOTES.</h1>
-                        <p class="text-white text-xs">You get your full report. The top-voted <span
-                                class="text-[#FFD000]">[GAME / X GAMES]</span>win a paid campaign. </p>
+
+                <!-- CARD 4 -->
+                <div class="bg-gradient-to-br from-[#263352] via-[#161E33] to-[#263352] p-[1px] rounded-md h-full">
+                    <div class="animated-apply h-full p-3 rounded-md">
+                        <h1 class="text-white text-xs font-bold">THE COMMUNITY VOTES.</h1>
+                        <p class="text-white text-[11px] mt-1">
+                            You get your full report. The top-voted
+                            <span class="text-[#FFD000]">[GAME / X GAMES]</span>
+                            win a paid campaign.
+                        </p>
                     </div>
                 </div>
+
             </div>
 
             <div
@@ -942,7 +1448,7 @@
                         <div
                             class="creator-card rounded-xl p-[1px] bg-gradient-to-br from-[#2D354C] via-[#1D2333] to-[#151926]">
 
-                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden"
+                            <div class="relative bg-cover bg-center bg-[#121622] rounded-xl p-4 flex flex-col h-full sm:min-h-[300px] overflow-hidden cursor-pointer"
                                 style="background-image: linear-gradient(to top, rgba(18,22,34,1) 0%, rgba(18,22,34,0.85) 35%, rgba(18,22,34,0.2) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
                                 <div class="flex gap-2 absolute top-4 right-4">
@@ -1266,10 +1772,6 @@
 
         </section>
 
-
-
-
-
         <section>
             <div class="flex flex-col gap-2">
                 <p class="text-[#FFD000] text-[10px] font-bold tracking-wide">
@@ -1293,9 +1795,11 @@
                     class="min-w-0 rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] via-[#0D111B] to-[#090C14] p-3 sm:p-4 flex flex-col justify-between min-h-[190px]">
 
                     <div>
+
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFD21A]">
-                            ~4,000
+                            ~<span class="count-up" data-target="4000">0</span>
                         </h2>
+
 
                         <h3 class="text-xs sm:text-sm font-bold text-white mt-1">
                             NEARLY 4,000 PLAYS
@@ -1329,9 +1833,11 @@
                     class="min-w-0 rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] via-[#0D111B] to-[#090C14] p-3 sm:p-4 flex flex-col justify-between min-h-[190px]">
 
                     <div>
+
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFD21A]">
-                            3,600+
+                            <span class="count-up" data-target="3600">0</span>+
                         </h2>
+
 
                         <h3 class="text-xs sm:text-sm font-bold text-white mt-1">
                             HIGH-INTENT PLAYERS
@@ -1414,7 +1920,7 @@
 
 
             <div
-                class="w-full min-h-[72px] mt-1 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                class="quote-card w-full min-h-[72px] my-6 rounded-lg border border-[#D9B600] border-l-4 border-l-[#FFD000] bg-gradient-to-r from-[#111A2E] to-[#080B13] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
 
                 <div class="flex flex-col gap-1">
                     <h3 class="text-[#FFD000] text-xs md:text-sm font-bold">
@@ -1426,7 +1932,7 @@
                     </p>
                 </div>
 
-                <div class="hidden md:flex items-center gap-2 shrink-0">
+                <div class="quote-dots hidden md:flex items-center shrink-0">
                     <div class="w-2 h-2 rounded-full bg-[#1C2945]"></div>
                     <div class="w-4 h-4 rounded-full bg-[#263A70]"></div>
                     <div class="w-3 h-3 rounded-full bg-[#3156A8]"></div>
@@ -1440,7 +1946,6 @@
             </div>
 
         </section>
-
 
         <section>
             <div class="flex flex-col gap-2">
@@ -1464,50 +1969,46 @@
             <!-- MENTOR CARDS -->
 
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 my-4">
+            <div class="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-3 my-4">
 
                 <!-- MENTOR 01 -->
-                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                <div class="mentor-card cursor-pointer relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
                     style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
                     <div class="absolute bottom-3 right-3 text-right">
                         <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
                         <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
                     </div>
-
                 </div>
 
                 <!-- MENTOR 02 -->
-                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                <div class="mentor-card cursor-pointer relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
                     style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
                     <div class="absolute bottom-3 right-3 text-right">
                         <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
                         <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
                     </div>
-
                 </div>
 
                 <!-- MENTOR 03 -->
-                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                <div class="mentor-card cursor-pointer relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
                     style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
                     <div class="absolute bottom-3 right-3 text-right">
                         <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
                         <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
                     </div>
-
                 </div>
 
                 <!-- MENTOR 04 -->
-                <div class="relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
+                <div class="mentor-card cursor-pointer relative min-h-[200px] rounded-xl border border-[#2D354C] overflow-hidden bg-cover bg-center"
                     style="background-image: linear-gradient(to top, rgba(9,12,20,0.95), rgba(9,12,20,0.1)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0SMcBRxTratO67_pPUwIQGhWfAMxnpDGRLdylkLjRSB9C2OdJxaFjTUQu&s=10');">
 
                     <div class="absolute bottom-3 right-3 text-right">
                         <h3 class="text-sm text-white font-extrabold">[MENTOR 01]</h3>
                         <p class="text-[10px] text-[#8C96AD] mt-1">[Role, Company]</p>
                     </div>
-
                 </div>
 
             </div>
@@ -1533,7 +2034,7 @@
 
 
             <!-- MAIN SPONSOR SLOTS -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
 
                 <div
                     class="min-h-[80px] rounded-xl border border-dashed border-[#3974FF] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
@@ -1556,7 +2057,7 @@
                 </div>
 
                 <div
-                    class="min-h-[80px] rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
+                    class="min-h-[80px] col-span-2 md:col-span-1 rounded-xl border border-dashed border-[#293752] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center text-center p-3">
                     <h3 class="text-xs sm:text-sm font-extrabold text-[#D6DEEF]">
                         [ PARTNER LOGO SLOT ]
                     </h3>
@@ -1568,7 +2069,7 @@
             </div>
 
             <!-- TALENT PARTNERS -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
 
                 <div
                     class="min-h-[65px] rounded-xl border border-[#24324F] bg-gradient-to-br from-[#111622] to-[#090C14] flex flex-col items-center justify-center p-2.5 text-center">
@@ -1598,8 +2099,6 @@
 
 
         </section>
-
-
 
         <section id="pricing">
             <div class="flex flex-col gap-2">
@@ -1823,30 +2322,41 @@
 
 
             <div class="w-full flex items-center justify-center">
-                <div
-                    class="w-full md:w-10/12 bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-md">
+                <div class="creator-feedback-border w-full md:w-10/12 p-[1px] rounded-md">
+
                     <div
-                        class="bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex flex-col md:flex-row items-center justify-between w-full gap-2 rounded-md">
-                        <div class="w-full md:w-1/3 flex flex-col gap-2 md:flex-col items-center md:items-start">
-                            <h1 class="text-[10px] font-bold text-white">CREATOR FEEDBACK <span
-                                    class="text-[#FFD000]">(ADD-ON)</span></h1>
+                        class="creator-feedback-inner p-4 flex flex-col md:flex-row items-center justify-between w-full gap-2 rounded-md">
+
+                        <div
+                            class="w-full md:w-1/3 flex flex-col gap-2 md:flex-col items-center md:items-start relative z-10">
+                            <h1 class="text-[10px] font-bold text-white">
+                                CREATOR FEEDBACK <span class="text-[#FFD000]">(ADD-ON)</span>
+                            </h1>
                             <div class="bg-[#3E6BFF] h-1 w-full rounded-md"></div>
                         </div>
-                        <div class="w-full md:w-1/3">
-                            <p class="text-[8px] text-white text-center">AN IN-DEPTH REVIEW OF YOUR GAME FROM ONE OF OUR
-                                CREATORS: <br> LABELLED AS SPONSORED</p>
+
+                        <div class="w-full md:w-1/3 relative z-10">
+                            <p class="text-[8px] text-white text-center">
+                                AN IN-DEPTH REVIEW OF YOUR GAME FROM ONE OF OUR
+                                CREATORS: <br> LABELLED AS SPONSORED
+                            </p>
                         </div>
-                        <div class="w-full md:w-1/3 flex items-center justify-between md:justify-center gap-2">
+
+                        <div
+                            class="w-full md:w-1/3 flex items-center justify-between md:justify-center gap-2 relative z-10">
+
                             <div
                                 class="border-[#3E496B] w-full border-[1px] rounded-md bg-[#151B2B] py-2 px-4 flex items-center justify-between gap-2">
                                 <h1 class="text-[#8C96AD] text-[8px]">WRITTEN</h1>
-                                <p class="text-[#FFD000] text-[8px] text-[10px] font-bold">FROM $99</p>
+                                <p class="text-[#FFD000] text-[10px] font-bold">FROM $99</p>
                             </div>
+
                             <div
-                                class="border-[#3E6BFF] w-full  border-[1px] rounded-md bg-[#151B2B] py-2 px-4 flex items-center justify-between gap-2">
+                                class="border-[#3E6BFF] w-full border-[1px] rounded-md bg-[#151B2B] py-2 px-4 flex items-center justify-between gap-2">
                                 <h1 class="text-[#FFD000] text-[8px]">VIDEO REVIEW</h1>
                                 <p class="text-[#8C96AD] text-[10px] font-bold">$199+</p>
                             </div>
+
                         </div>
 
                     </div>
@@ -1854,9 +2364,6 @@
             </div>
 
         </section>
-
-
-
 
         <section>
             <div class="flex flex-col gap-2">
@@ -1876,39 +2383,207 @@
             </div>
 
 
-
-
-
-
-            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-2 my-4">
+            <div class="block md:hidden w-full grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 my-2">
 
                 <!-- LEFT COLUMN -->
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col">
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            DO I NEED TO BUILD A WEB VERSION?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            No. Send a Unity, Godot or GameMaker demo and we port it to the browser. Unreal isn’t
+                            supported yet.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHAT IF YOU CAN'T PORT MY DEMO?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">You get a full refund.</p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHY PAY WHEN FREE FESTIVALS EXIST?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            A festival lists your game. Spotlight gets it played by creators and the community, with
+                            mentors and data at the end. Enter both.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHAT COUNTS AS COVERED?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            A named creator plays your game for at least 10 minutes on stream or video. If we miss that,
+                            your next round is free.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            DO YOU GUARANTEE PLAYS OR WISHLISTS?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            No. How players respond depends on your game. We guarantee coverage, feedback and data.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            HOW ARE WINNERS CHOSEN?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            Signed-in players vote. Players who play more count a little more, within a cap. Creators
+                            vote too. Your pass never affects votes.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHAT DO MENTORS DO?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            They review your game, give feedback and connect you with potential publishers where there’s
+                            a fit. We can’t promise a deal.
+                        </p>
+                    </details>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="flex flex-col">
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHAT DATA DO I GET?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            Per-play analytics: who played, for how long and where they came from, plus a full report at
+                            the end of the round.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WILL THERE BE SPONSOR BRANDING ON MY PAGE?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            Yes. Spotlight pages and the home page carry a sponsor slot. Your game stays the focus.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            DO I KEEP MY DATA AND RIGHTS?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            Your game stays yours. [Feedback and analytics are yours to use after the round: to
+                            confirm.] You give us permission to host your demo and feature it during the round.
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            DO YOU ACCEPT GAMES MADE WITH GENERATIVE AI?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            [Our policy, in one or two plain sentences: to confirm.]
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            DOES ENTERING AFFECT OTHER FESTIVALS OR SHOWCASES?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            [Answer to confirm before publishing.]
+                        </p>
+                    </details>
+
+                    <details name="faq" class="group border-b border-[#293653] py-2">
+                        <summary
+                            class="list-none cursor-pointer flex items-center justify-between gap-3 text-white text-[11px] sm:text-xs font-bold">
+                            WHEN DOES ROUND 1 RUN?
+                            <span class="text-[#FFD000] text-base shrink-0 faq-plus">+</span>
+                            <span class="text-[#FFD000] text-base shrink-0 faq-minus">−</span>
+                        </summary>
+                        <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed pt-2">
+                            Entries open in January. Round 1 goes live in mid-February and runs for three weeks. [Exact
+                            dates.]
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+
+
+
+            <div class="hidden md:block w-full grid grid-cols-1 md:grid-cols-2 gap-2 my-2">
+
+                <!-- LEFT COLUMN -->
+                <div class="flex flex-col gap-1.5">
 
                     <!-- FAQ 1 -->
-
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
-                                    Q1
-                                </div>
-                                <h1 class="text-[10px] sm:text-xs font-bold text-white">
-                                    DO I NEED TO BUILD A WEB VERSION?
-                                </h1>
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
+                                    Q1</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">DO I NEED TO BUILD A WEB
+                                    VERSION?</h1>
                             </div>
-
                             <div
-                                class="bg-[#2E3752] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#2E3752] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 No. Send a Unity, Godot or GameMaker demo and we port it to the browser. Unreal isn’t
                                 supported yet.
@@ -1917,51 +2592,47 @@
                     </details>
 
                     <!-- FAQ 2 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q2</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT IF YOU CAN'T PORT MY DEMO?
                                 </h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
-                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
-                                You get a full refund.
-                            </p>
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
+                            <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">You get a full refund.</p>
                         </div>
                     </details>
 
                     <!-- FAQ 3 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q3</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">WHY PAY WHEN FREE FESTIVALS
                                     EXIST?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 A festival lists your game. Spotlight gets it played by creators and the community, with
                                 mentors and data at the end. Enter both.
@@ -1970,28 +2641,23 @@
                     </details>
 
                     <!-- FAQ 4 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
-                                    Q4
-                                </div>
-                                <h1 class="text-[10px] sm:text-xs font-bold text-white">
-                                    WHAT COUNTS AS COVERED?
-                                </h1>
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
+                                    Q4</div>
+                                <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT COUNTS AS COVERED?</h1>
                             </div>
-
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 A named creator plays your game for at least 10 minutes on stream or video. If we miss
                                 that, your next round is free.
@@ -2000,25 +2666,24 @@
                     </details>
 
                     <!-- FAQ 5 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q5</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">DO YOU GUARANTEE PLAYS OR
                                     WISHLISTS?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 No. How players respond depends on your game. We guarantee coverage, feedback and data.
                             </p>
@@ -2026,24 +2691,23 @@
                     </details>
 
                     <!-- FAQ 6 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q6</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">HOW ARE WINNERS CHOSEN?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 Signed-in players vote. Players who play more count a little more, within a cap.
                                 Creators vote too. Your pass never affects votes.
@@ -2051,31 +2715,29 @@
                         </div>
                     </details>
 
-
-
                 </div>
 
                 <!-- RIGHT COLUMN -->
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-1.5">
+
                     <!-- FAQ 7 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q7</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT DO MENTORS DO?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 They review your game, give feedback and connect you with potential publishers where
                                 there’s a fit. We can’t promise a deal.
@@ -2084,50 +2746,49 @@
                     </details>
 
                     <!-- FAQ 8 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q8</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">WHAT DATA DO I GET?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 Per-play analytics: who played, for how long and where they came from, plus a full
                                 report at the end of the round.
+                            </p>
                         </div>
                     </details>
 
                     <!-- FAQ 9 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q9</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">WILL THERE BE SPONSOR BRANDING
                                     ON MY PAGE?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 Yes. Spotlight pages and the home page carry a sponsor slot. Your game stays the focus.
                             </p>
@@ -2135,25 +2796,24 @@
                     </details>
 
                     <!-- FAQ 10 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q10</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">DO I KEEP MY DATA AND RIGHTS?
                                 </h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 Your game stays yours. [Feedback and analytics are yours to use after the round: to
                                 confirm.] You give us permission to host your demo and feature it during the round.
@@ -2162,25 +2822,24 @@
                     </details>
 
                     <!-- FAQ 11 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q11</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">DO YOU ACCEPT GAMES MADE WITH
                                     GENERATIVE AI?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 [Our policy, in one or two plain sentences: to confirm.]
                             </p>
@@ -2188,41 +2847,37 @@
                     </details>
 
                     <!-- FAQ 12 -->
-                    <details
+                    <details name="faq"
                         class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                         <summary
-                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                            class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] px-3 py-2.5 flex items-center justify-between w-full gap-2 rounded-xl">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
-                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
+                                    class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2 py-1.5 text-center text-[#FFD000] shrink-0">
                                     Q12</div>
                                 <h1 class="text-[10px] sm:text-xs font-bold text-white">DOES ENTERING AFFECT OTHER
                                     FESTIVALS OR SHOWCASES?</h1>
                             </div>
                             <div
-                                class="bg-[#0B1329] border border-[#3E6BFF] w-7 h-7 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
+                                class="bg-[#0B1329] border border-[#3E6BFF] w-6 h-6 rounded-md flex items-center justify-center text-[#FFD000] shrink-0">
                                 <span class="faq-plus">+</span>
                                 <span class="faq-minus">−</span>
                             </div>
                         </summary>
-
-                        <div class="bg-[#21283B] px-4 pb-4 pt-1 rounded-b-xl">
+                        <div class="bg-[#21283B] px-3 pb-3 pt-1 rounded-b-xl">
                             <p class="text-[10px] sm:text-xs text-[#929DB5] leading-relaxed">
                                 [Answer to confirm before publishing.]
                             </p>
                         </div>
                     </details>
 
-
-
                 </div>
-
             </div>
-            <div class="-mt-2">
+            <div class="hidden md:block ">
                 <!-- FAQ 13 -->
                 <details class="group bg-gradient-to-br from-[#3E496B] via-[#21283B] to-[#131724] p-[1px] rounded-xl">
                     <summary
-                        class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-4 flex items-center justify-between w-full gap-2 rounded-xl">
+                        class="list-none cursor-pointer bg-gradient-to-r from-[#151B2B] via-[#171E30] to-[#06080D] p-2 flex items-center justify-between w-full gap-2 rounded-xl">
                         <div class="flex items-center gap-3 min-w-0">
                             <div
                                 class="bg-[#0B1329] border border-[#3E6BFF] text-[10px] rounded-md px-2.5 py-2 text-center text-[#FFD000] shrink-0">
@@ -2245,26 +2900,27 @@
                 </details>
             </div>
 
-            <div class="demo-shape my-4">
+            <div class="demo-shape mt-4">
                 <div class="demo-shape-inner">
                     <div>
                         <h1 class="text-sm md:text-xl text-white font-bold">
                             YOUR DEMO, <br>
                             <span class="text-[#FFD000] tourney-outline">ONE CLICK FROM EVERY PLAYER.</span>
                         </h1>
+
                         <p class="text-[8px] md:text-[11px] text-[#C6D0E3] font-bold mt-2">
                             ENTRIES CLOSE <span class="text-[#FFD000]">[DATE].</span>
                             SPOTS ARE LIMITED BY HOW MANY GAMES OUR CREATORS CAN COVER.
                         </p>
                     </div>
 
-                    <div class="demo-cta">
+                    <div class="demo-cta cursor-pointer">
                         CLAIM YOUR SPOT
                     </div>
                 </div>
             </div>
 
-            <div class="bg-[#1A233A] h-[2px] w-full mt-20">
+            <div class="bg-[#1A233A] h-[2px] w-full mt-4">
 
             </div>
 
@@ -2278,7 +2934,7 @@
 
 
 
-            
+
         </section>
 
 
@@ -2447,10 +3103,13 @@
 
 
 
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
 
         const carousel = document.getElementById("creatorCarousel");
+        if (!carousel) return;
+
         const cards = Array.from(
             carousel.querySelectorAll(".creator-card")
         );
@@ -2461,7 +3120,7 @@
 
         const total = cards.length;
 
-        let activeIndex = 0;
+        let activeIndex = 2;
         let startX = 0;
         let startY = 0;
         let dragging = false;
@@ -2470,20 +3129,31 @@
 
             cards.forEach((card, index) => {
 
-                card.classList.remove("active", "prev", "next");
+                card.classList.remove(
+                    "active", "prev", "next", "prev2", "next2"
+                );
 
-                if (index === activeIndex) {
+                const difference = index - activeIndex;
+
+                if (difference === 0) {
                     card.classList.add("active");
-                } else if (index === activeIndex - 1) {
+                }
+                else if (difference === -1) {
                     card.classList.add("prev");
-                } else if (index === activeIndex + 1) {
+                }
+                else if (difference === 1) {
                     card.classList.add("next");
+                }
+                else if (difference === -2) {
+                    card.classList.add("prev2");
+                }
+                else if (difference === 2) {
+                    card.classList.add("next2");
                 }
 
             });
 
-            counter.textContent =
-                (activeIndex + 1) + " / " + total;
+            counter.textContent = (activeIndex + 1) + " / " + total;
 
             prevBtn.disabled = activeIndex === 0;
             nextBtn.disabled = activeIndex === total - 1;
@@ -2507,6 +3177,7 @@
         prevBtn.addEventListener("click", prevSlide);
 
         carousel.addEventListener("pointerdown", function (e) {
+
             if (e.pointerType === "mouse" && e.button !== 0) return;
 
             startX = e.clientX;
@@ -2515,6 +3186,7 @@
         });
 
         window.addEventListener("pointerup", function (e) {
+
             if (!dragging) return;
 
             const diffX = e.clientX - startX;
@@ -2538,19 +3210,80 @@
             dragging = false;
         });
 
-        cards.forEach((card) => {
+        cards.forEach((card, index) => {
+
             card.addEventListener("click", function () {
-                if (card.classList.contains("next")) {
+
+                const difference = index - activeIndex;
+
+                if (difference > 0) {
                     nextSlide();
-                } else if (card.classList.contains("prev")) {
+                }
+                else if (difference < 0) {
                     prevSlide();
                 }
+
             });
+
         });
 
         updateCarousel();
 
     });
 </script>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const counters = document.querySelectorAll(".count-up");
+
+        const observer = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const counter = entry.target;
+                    const target = Number(counter.dataset.target);
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function animate(currentTime) {
+
+                        const progress = Math.min(
+                            (currentTime - startTime) / duration,
+                            1
+                        );
+
+                        const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+                        counter.textContent = Math.floor(
+                            easedProgress * target
+                        ).toLocaleString("en-IN");
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            counter.textContent = target.toLocaleString("en-IN");
+                        }
+                    }
+
+                    requestAnimationFrame(animate);
+                    observer.unobserve(counter);
+                }
+
+            });
+
+        }, {
+            threshold: 0.5
+        });
+
+        counters.forEach(counter => observer.observe(counter));
+
+    });
+</script>
+
 
 </html>
